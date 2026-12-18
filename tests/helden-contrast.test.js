@@ -156,3 +156,36 @@ test('Hell/Dunkel-Umschaltung: gleiche Token-Struktur und kein Farbwert fehlt', 
     assert.match(THEMES.dark[key], /^#[0-9a-fA-F]{3,6}$/, 'dark --' + key + ' Hex');
   }
 });
+
+function hexToRgb(hex) {
+  let h = hex.replace('#', '');
+  if (h.length === 3) h = h.split('').map((x) => x + x).join('');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+
+function blend(fg, bg, alpha) {
+  return fg.map((v, i) => Math.round(alpha * v + (1 - alpha) * bg[i]));
+}
+
+function contrastRgb(a, b) {
+  const lum = (rgb) => {
+    const c = rgb.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const la = lum(a), lb = lum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+test('Gedimmte Noop-Buttons bleiben in hell und dunkel >= 4.5:1', () => {
+  const { html } = loadApp();
+  const m = html.match(/\.btn\.noop\s*\{\s*opacity:\s*([0-9.]+)\s*;/);
+  assert.ok(m, 'CSS-Regel .btn.noop { opacity: ... } vorhanden');
+  const alpha = parseFloat(m[1]);
+  assert.ok(alpha > 0 && alpha <= 1);
+  for (const name of ['light', 'dark']) {
+    const t = THEMES[name];
+    const fg = blend(hexToRgb(t.text), hexToRgb(t.panel), alpha);
+    const ratio = contrastRgb(fg, hexToRgb(t.panel));
+    assert.ok(ratio >= 4.5, `${name}: Noop-Label ${ratio.toFixed(2)} >= 4.5 (Opacity ${alpha})`);
+  }
+});

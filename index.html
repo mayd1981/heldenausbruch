@@ -441,7 +441,7 @@ button { font: inherit; color: inherit; }
 .btn span { min-width: 0; overflow-wrap: anywhere; }
 .btn svg { width: 29px; height: 29px; display: block; flex: none; }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
-.btn.noop { opacity: 0.55; }
+.btn.noop { opacity: 0.7; }
 .btn-primary { background: var(--gold); color: var(--gold-ink); border-color: #1b1626; }
 .btn:hover { filter: brightness(1.03); }
 .foot { text-align: center; font-size: 0.7rem; color: var(--muted); font-weight: 700; padding-top: 1px; }
@@ -618,7 +618,7 @@ button { font: inherit; color: inherit; }
   .brand-mark svg { width: 22px; height: 22px; }
   .brand h1 { letter-spacing: 0.015em; }
   .top-actions { gap: 5px; }
-  .round-btn { width: 42px; height: 42px; min-width: 42px; border-width: 2.5px; }
+  .round-btn { width: 44px; height: 44px; min-width: 44px; border-width: 2.5px; }
   .round-btn svg { width: 22px; height: 22px; }
   #app { padding-left: 9px; padding-right: 9px; gap: 7px; }
   .hud { padding: 5px 7px; gap: 4px 6px; border-width: 2.5px; }
@@ -693,7 +693,7 @@ button { font: inherit; color: inherit; }
   </main>
 
   <footer class="foot">
-    <span>Alles bleibt auf diesem Gerät · <span id="app-version">v1.1.1</span></span>
+    <span>Alles bleibt auf diesem Gerät · <span id="app-version">v1.1.2</span></span>
   </footer>
   <div id="live" class="sr-only" aria-live="polite"></div>
 </div>
@@ -725,7 +725,7 @@ button { font: inherit; color: inherit; }
     var WORLDS = [
       { id: 0, name: 'Labor', hero: 'Komet', heroTitle: 'Der schnelle Komet', color: '#ffcf24', mechanic: 'Schieben & Ausgang', mechanicText: 'Schiebe Kisten und Bots zur Seite und bring den Helden zum Ausgang.', icon: 'parens' },
       { id: 1, name: 'Hafen', hero: 'Welle', heroTitle: 'Die wilde Welle', color: '#5cc8ff', mechanic: 'Schalter & Tor', mechanicText: 'Bewege ein Teil über den Schalter, dann öffnet sich das Ausgangstor.', icon: 'switch' },
-      { id: 2, name: 'Raumstation', hero: 'Kosmo', heroTitle: 'Der schwebende Kosmo', color: '#c5a3ff', mechanic: 'Rutschfelder', mechanicText: 'Bleibt ein Teil auf einem Rutschfeld stehen, rutscht es weiter, bis es anstößt.', icon: 'ice' },
+      { id: 2, name: 'Raumstation', hero: 'Kosmo', heroTitle: 'Der schwebende Kosmo', color: '#c5a3ff', mechanic: 'Rutschfelder', mechanicText: 'Bleibt ein Teil auf einem Rutschfeld stehen, rutscht es in derselben Richtung weiter, bis es kein Rutschfeld mehr berührt oder anstößt.', icon: 'ice' },
       { id: 3, name: 'Dschungel-Basis', hero: 'Ranke', heroTitle: 'Die clevere Ranke', color: '#7fdc8f', mechanic: 'Leuchtkäfer', mechanicText: 'Sammle den Leuchtkäfer ein – ein freiwilliges Extra für alle, die ihn finden.', icon: 'bug' },
       { id: 4, name: 'Schurken-Zentrale', hero: 'Lumi', heroTitle: 'Die helle Lumi', color: '#ff9ab5', mechanic: 'Klick-Bot-Tor', mechanicText: 'Der Klick-Bot hüpft nach jedem Zug auf die andere Seite seiner Schiene – wenn dort Platz ist.', icon: 'bot' }
     ];
@@ -2288,6 +2288,9 @@ button { font: inherit; color: inherit; }
     btnReset.setAttribute('aria-disabled', canReset ? 'false' : 'true');
     btnHint.classList.toggle('noop', !!game.finished);
     btnHint.setAttribute('aria-disabled', game.finished ? 'true' : 'false');
+    var finishPending = game.finished && overlayEl.hidden;
+    btnLevels.setAttribute('aria-disabled', finishPending ? 'true' : 'false');
+    btnHelp.setAttribute('aria-disabled', finishPending ? 'true' : 'false');
   }
 
   function updateDpad() {
@@ -2562,6 +2565,7 @@ button { font: inherit; color: inherit; }
       exitGateEl.classList.remove('open-flash');
       if (heroEl) heroEl.classList.remove('win-exit');
       if (!game || game.levelNum !== lvNum || !game.finished) return;
+      if (!overlayEl.hidden) return;
       showWinOverlay(stars, res, lvNum);
     }, reduced ? 0 : 520);
   }
@@ -3088,8 +3092,14 @@ button { font: inherit; color: inherit; }
     btnHint.addEventListener('click', hint);
     btnUndo.addEventListener('click', undo);
     btnReset.addEventListener('click', resetAll);
-    btnLevels.addEventListener('click', function () { openLevelSelect(); });
-    btnHelp.addEventListener('click', openHelp);
+    btnLevels.addEventListener('click', function () {
+      if (game && game.finished && overlayEl.hidden) return;
+      openLevelSelect();
+    });
+    btnHelp.addEventListener('click', function () {
+      if (game && game.finished && overlayEl.hidden) return;
+      openHelp();
+    });
     btnSound.addEventListener('click', toggleSound);
     moveNeg.addEventListener('click', function () { dpadMove(-1); });
     movePos.addEventListener('click', function () { dpadMove(1); });

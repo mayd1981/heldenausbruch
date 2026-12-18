@@ -31,6 +31,7 @@ test('Struktur: 5 Welten, 75 Level, Metadaten und Genre-Schema', () => {
   assert.equal(core.WORLDS.length, 5);
   assert.deepEqual(core.WORLDS.map((w) => w.name), ['Labor', 'Hafen', 'Raumstation', 'Dschungel-Basis', 'Schurken-Zentrale']);
   assert.deepEqual(core.WORLDS.map((w) => w.hero), ['Komet', 'Welle', 'Kosmo', 'Ranke', 'Lumi']);
+  assert.ok(core.WORLDS[2].mechanicText.includes('kein Rutschfeld mehr berührt'), 'Rutschfeld-Regeltext vollständig');
   assert.equal(core.PIECE_PALETTE.length, 8);
 
   for (let lv = 1; lv <= core.TOTAL_LEVELS; lv++) {
@@ -140,7 +141,7 @@ test('Alle 75 Level sind lÃ¶sbar, minMoves stimmt, LÃ¶sungen sind gÃ¼ltig 
 test('Generator ist deterministisch und erzeugt die eingebetteten Level', () => {
   const core = loadApp();
   assert.equal(core.GENERATOR_VERSION, 1);
-  for (const lv of [1, 16, 31, 46, 61, 75]) {
+  for (let lv = 1; lv <= core.TOTAL_LEVELS; lv++) {
     const generated = core.generateLevel(lv);
     assert.deepEqual(generated, core.getLevel(lv), `Level ${lv} Generator == eingebettet`);
     assert.deepEqual(core.generateLevel(lv), generated, `Level ${lv} zweimal gleich`);

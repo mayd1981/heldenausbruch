@@ -75,7 +75,7 @@ und löscht den alten.
 | Welt | Idee | Regel |
 |---|---|---|
 | 2 · Hafen | Schalter & Tor | Das Ausgangsloch ist verriegelt. Fährt ein beliebiges Teil über den gelben Schalter, öffnet sich das Tor dauerhaft. |
-| 3 · Raumstation | Rutschfelder | Bleibt ein Teil auf einem blauen Rutschfeld stehen, rutscht es in derselben Richtung weiter, bis es frei ist oder anstößt. |
+| 3 · Raumstation | Rutschfelder | Bleibt ein Teil auf einem blauen Rutschfeld stehen, rutscht es in derselben Richtung weiter, bis es kein Rutschfeld mehr berührt oder anstößt. |
 | 4 · Dschungel-Basis | Leuchtkäfer | Der leuchtende Käfer ist ein freiwilliges Extra. Wird er von einem Teil überfahren, wird er für das Level gutgeschrieben – für den Sieg ist er nicht nötig. |
 | 5 · Schurken-Zentrale | Klick-Bot-Tor | Der Klick-Bot sitzt auf einer Zwei-Felder-Schiene am Ausgang und hüpft nach jedem Zug auf die andere Seite – wenn dort Platz ist. Ist das andere Feld besetzt, wartet er. |
 
@@ -100,10 +100,10 @@ und löscht den alten.
   Geprüft werden u. a. alle 75 Level samt Optimalzügen und Mechaniken, Generator-
   Determinismus, Handmechaniken, Speicherlogik, Kontraste (hell/dunkel), die
   Figuren-Palette sowie Manifest, Icons und Service-Worker-Konfiguration.
-- **Version:** 1.1.1 (Fußzeile liest die Version aus `version.js`). Bei jeder
+- **Version:** 1.1.2 (Fußzeile liest die Version aus `version.js`). Bei jeder
   Änderung an ausgelieferten Dateien `version.js` erhöhen (z. B. `1.1.1`), damit
   der Service Worker den neuen Cache `heldenausbruch-<Version>` anlegt und alte
-  Caches löscht. Ein Reload nach dem Update holt die neue Fassung.
+  eigene Caches löscht (fremde Caches anderer Apps bleiben erhalten). Ein Reload nach dem Update holt die neue Fassung.
 - **Deploy:** Als statische Seite gedacht (GitHub Pages aus `main` / Root oder
   jeder HTTPS-Webserver); alle Pfade sind relativ, daher läuft die App auch in
   einem Unterordner.
