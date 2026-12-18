@@ -100,7 +100,7 @@ und löscht den alten.
   Geprüft werden u. a. alle 75 Level samt Optimalzügen und Mechaniken, Generator-
   Determinismus, Handmechaniken, Speicherlogik, Kontraste (hell/dunkel), die
   Figuren-Palette sowie Manifest, Icons und Service-Worker-Konfiguration.
-- **Version:** 1.1.0 (Fußzeile liest die Version aus `version.js`). Bei jeder
+- **Version:** 1.1.1 (Fußzeile liest die Version aus `version.js`). Bei jeder
   Änderung an ausgelieferten Dateien `version.js` erhöhen (z. B. `1.1.1`), damit
   der Service Worker den neuen Cache `heldenausbruch-<Version>` anlegt und alte
   Caches löscht. Ein Reload nach dem Update holt die neue Fassung.

@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -74,7 +75,56 @@ test('PWA: Service Worker nutzt version.js, cached alle Dateien und räumt alte 
   }
   assert.ok(swJs.includes('self.skipWaiting()'));
   assert.ok(swJs.includes('self.clients.claim()'));
-  assert.ok(swJs.includes('caches.delete(k)'), 'alte Caches werden gelöscht');
+  assert.ok(swJs.includes('CACHE_PREFIX'), 'eigenes Cache-Präfix');
+  assert.ok(swJs.includes('k.indexOf(CACHE_PREFIX) === 0 && k !== VERSION'), 'löscht nur eigene alte Caches');
   assert.ok(swJs.includes('fetch(req, { cache: "no-cache" })'), 'Hintergrund-Aktualisierung');
   assert.ok(/v:\s*"\d+\.\d+\.\d+"/.test(versionJs));
+});
+
+function loadServiceWorker(initialCaches) {
+  const listeners = {};
+  const cacheStore = new Set(initialCaches);
+  const deleted = [];
+  let context;
+  const sandbox = {
+    console,
+    URL,
+    Promise,
+    location: { origin: 'https://example.test' },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} },
+    fetch: async () => null,
+    Request: class Request { constructor(url, opts) { this.url = url; this.opts = opts; } },
+    Response: class Response {},
+    caches: {
+      keys: async () => Array.from(cacheStore),
+      open: async () => ({ addAll: async () => {}, match: async () => null, put: async () => {} }),
+      delete: async (key) => { deleted.push(key); cacheStore.delete(key); return true; },
+    },
+    importScripts: (file) => {
+      assert.equal(file, 'version.js');
+      vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), context, { filename: file });
+    },
+  };
+  sandbox.self = sandbox;
+  context = vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), context, { filename: 'sw.js' });
+  return { listeners, deleted, cacheStore };
+}
+
+test('Service Worker löscht nur eigene alte Caches, keine fremden Apps derselben Origin', async () => {
+  const PREFIX = 'heldenausbruch-';
+  const current = PREFIX + version();
+  const ownOld = [PREFIX + '0.0.1', PREFIX + '1.1.0'];
+  const foreign = ['flowmay-1.1.0', 'sudokumay-1.1.4', 'andere-app-v1'];
+  const sw = loadServiceWorker([current, ...ownOld, ...foreign]);
+  assert.equal(typeof sw.listeners.activate, 'function');
+  let pending;
+  sw.listeners.activate({ waitUntil: (p) => { pending = p; } });
+  await pending;
+  assert.deepEqual(sw.deleted, ownOld, 'nur alte eigene Caches werden gelöscht');
+  assert.ok(sw.cacheStore.has(current), 'aktueller Cache bleibt');
+  for (const key of ownOld) assert.equal(sw.cacheStore.has(key), false);
+  for (const key of foreign) assert.ok(sw.cacheStore.has(key), 'fremder Cache bleibt: ' + key);
 });
