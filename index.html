@@ -258,6 +258,14 @@ button { font: inherit; color: inherit; }
   line-height: 1; color: var(--ice-ink); opacity: 0.95; pointer-events: none;
   font-family: 'Nunito', system-ui, sans-serif;
 }
+.cell.wall {
+  background: repeating-linear-gradient(0deg, var(--line) 0 3px, var(--panel-2) 3px 9px, var(--muted) 9px 15px);
+  box-shadow: inset 0 0 0 999px rgba(27, 22, 38, 0.18);
+}
+.cell.wall .tile-icon { width: 64%; height: 64%; color: var(--ink); opacity: 0.7; }
+.cell.key { background: var(--gold); color: var(--gold-ink); }
+.cell.key .tile-icon { width: 68%; height: 68%; color: var(--gold-ink); }
+.cell.key.collected .tile-icon { display: none; }
 .cell.switch { background: var(--switch); }
 .cell.switch .tile-icon { color: var(--switch-ink); }
 .cell.switch.on .tile-icon { color: var(--exit-ink); }
@@ -693,7 +701,7 @@ button { font: inherit; color: inherit; }
   </main>
 
   <footer class="foot">
-    <span>Alles bleibt auf diesem Gerät · <span id="app-version">v1.1.2</span></span>
+    <span>Alles bleibt auf diesem Gerät · <span id="app-version">v1.2.0</span></span>
   </footer>
   <div id="live" class="sr-only" aria-live="polite"></div>
 </div>
@@ -715,19 +723,24 @@ button { font: inherit; color: inherit; }
 
   /* CORE_START */
   var CORE = (function () {
-    var GENERATOR_VERSION = 1;
+    var GENERATOR_VERSION = 2;
     var LEVELS_PER_WORLD = 15;
-    var WORLD_COUNT = 5;
+    var WORLD_COUNT = 10;
     var TOTAL_LEVELS = LEVELS_PER_WORLD * WORLD_COUNT;
     /* LEVELS_DATA_START */
-    var GENERATOR_LEVELS = [{"id":1,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":2,"world":0,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":3,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":4,"world":0,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":5,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":6,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":7,"world":0,"size":5,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":8,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":9,"world":0,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":10,"world":0,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":11,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":12,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":13,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":14,"world":0,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":15,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":16,"world":1,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":24,"switchCell":1,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":17,"world":1,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":4,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":18,"world":1,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":9,"switchCell":10,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":19,"world":1,"size":5,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":14,"switchCell":8,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":20,"world":1,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":24,"switchCell":2,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":21,"world":1,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":9,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":22,"world":1,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":9,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":23,"world":1,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":35,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":24,"world":1,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":35,"switchCell":12,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":25,"world":1,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":17,"switchCell":35,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":26,"world":1,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":1,"len":3,"dir":"v","kind":"bot"}],"gateCell":29,"switchCell":31,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":27,"world":1,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":1,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":28,"world":1,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":23,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":7},{"id":29,"world":1,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":11,"ice":[],"collectible":null,"rail":null,"minMoves":9},{"id":30,"world":1,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":11,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":8},{"id":31,"world":2,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[10,11],"collectible":null,"rail":null,"minMoves":3},{"id":32,"world":2,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[11,12,13,14],"collectible":null,"rail":null,"minMoves":3},{"id":33,"world":2,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[5,6],"collectible":null,"rail":null,"minMoves":3},{"id":34,"world":2,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[12,13],"collectible":null,"rail":null,"minMoves":4},{"id":35,"world":2,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[10,11,12],"collectible":null,"rail":null,"minMoves":4},{"id":36,"world":2,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[16,17],"collectible":null,"rail":null,"minMoves":5},{"id":37,"world":2,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[13,18,23],"collectible":null,"rail":null,"minMoves":4},{"id":38,"world":2,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[2,8],"collectible":null,"rail":null,"minMoves":5},{"id":39,"world":2,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[14,20],"collectible":null,"rail":null,"minMoves":5},{"id":40,"world":2,"size":6,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[26,27],"collectible":null,"rail":null,"minMoves":5},{"id":41,"world":2,"size":6,"heroRow":3,"heroCol":2,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[14,15,16,17],"collectible":null,"rail":null,"minMoves":6},{"id":42,"world":2,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[3,9,15,21],"collectible":null,"rail":null,"minMoves":6},{"id":43,"world":2,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[4,10],"collectible":null,"rail":null,"minMoves":9},{"id":44,"world":2,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[7,13],"collectible":null,"rail":null,"minMoves":8},{"id":45,"world":2,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[18,19],"collectible":null,"rail":null,"minMoves":10},{"id":46,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":8,"rail":null,"minMoves":3},{"id":47,"world":3,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":2,"rail":null,"minMoves":3},{"id":48,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":5,"rail":null,"minMoves":3},{"id":49,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":5,"rail":null,"minMoves":4},{"id":50,"world":3,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":10,"rail":null,"minMoves":5},{"id":51,"world":3,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":17,"rail":null,"minMoves":4},{"id":52,"world":3,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":22,"rail":null,"minMoves":4},{"id":53,"world":3,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":20,"rail":null,"minMoves":5},{"id":54,"world":3,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":19,"rail":null,"minMoves":5},{"id":55,"world":3,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":12,"rail":null,"minMoves":5},{"id":56,"world":3,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":9,"rail":null,"minMoves":7},{"id":57,"world":3,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":34,"rail":null,"minMoves":8},{"id":58,"world":3,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":25,"rail":null,"minMoves":6},{"id":59,"world":3,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":16,"rail":null,"minMoves":8},{"id":60,"world":3,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":34,"rail":null,"minMoves":7},{"id":61,"world":4,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[9,4],"minMoves":4},{"id":62,"world":4,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[4,9],"minMoves":4},{"id":63,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":4},{"id":64,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":4},{"id":65,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":6},{"id":66,"world":4,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":67,"world":4,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[29,23],"minMoves":6},{"id":68,"world":4,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[35,29],"minMoves":6},{"id":69,"world":4,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":70,"world":4,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[23,17],"minMoves":8},{"id":71,"world":4,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[17,11],"minMoves":6},{"id":72,"world":4,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":73,"world":4,"size":6,"heroRow":0,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[5,11],"minMoves":8},{"id":74,"world":4,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":8},{"id":75,"world":4,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[29,23],"minMoves":8}];
+    var GENERATOR_LEVELS = [{"id":1,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":2,"world":0,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":3,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":4,"world":0,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":2},{"id":5,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":6,"world":0,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":7,"world":0,"size":5,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":8,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":9,"world":0,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":10,"world":0,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":11,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":12,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":13,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":14,"world":0,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":15,"world":0,"size":5,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":16,"world":1,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":24,"switchCell":1,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":17,"world":1,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":4,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":18,"world":1,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":9,"switchCell":10,"ice":[],"collectible":null,"rail":null,"minMoves":3},{"id":19,"world":1,"size":5,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":14,"switchCell":8,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":20,"world":1,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":24,"switchCell":2,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":21,"world":1,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":9,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":22,"world":1,"size":5,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":9,"switchCell":0,"ice":[],"collectible":null,"rail":null,"minMoves":4},{"id":23,"world":1,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":35,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":24,"world":1,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":35,"switchCell":12,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":25,"world":1,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":17,"switchCell":35,"ice":[],"collectible":null,"rail":null,"minMoves":5},{"id":26,"world":1,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":1,"len":3,"dir":"v","kind":"bot"}],"gateCell":29,"switchCell":31,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":27,"world":1,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":1,"ice":[],"collectible":null,"rail":null,"minMoves":6},{"id":28,"world":1,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":23,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":7},{"id":29,"world":1,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":11,"ice":[],"collectible":null,"rail":null,"minMoves":9},{"id":30,"world":1,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":11,"switchCell":17,"ice":[],"collectible":null,"rail":null,"minMoves":8},{"id":31,"world":2,"size":5,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[10,11],"collectible":null,"rail":null,"minMoves":3},{"id":32,"world":2,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[11,12,13,14],"collectible":null,"rail":null,"minMoves":3},{"id":33,"world":2,"size":5,"heroRow":4,"heroCol":1,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[5,6],"collectible":null,"rail":null,"minMoves":3},{"id":34,"world":2,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[12,13],"collectible":null,"rail":null,"minMoves":4},{"id":35,"world":2,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[10,11,12],"collectible":null,"rail":null,"minMoves":4},{"id":36,"world":2,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[16,17],"collectible":null,"rail":null,"minMoves":5},{"id":37,"world":2,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[13,18,23],"collectible":null,"rail":null,"minMoves":4},{"id":38,"world":2,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[2,8],"collectible":null,"rail":null,"minMoves":5},{"id":39,"world":2,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[14,20],"collectible":null,"rail":null,"minMoves":5},{"id":40,"world":2,"size":6,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[26,27],"collectible":null,"rail":null,"minMoves":5},{"id":41,"world":2,"size":6,"heroRow":3,"heroCol":2,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[14,15,16,17],"collectible":null,"rail":null,"minMoves":6},{"id":42,"world":2,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[3,9,15,21],"collectible":null,"rail":null,"minMoves":6},{"id":43,"world":2,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[4,10],"collectible":null,"rail":null,"minMoves":9},{"id":44,"world":2,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[7,13],"collectible":null,"rail":null,"minMoves":8},{"id":45,"world":2,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[18,19],"collectible":null,"rail":null,"minMoves":10},{"id":46,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":8,"rail":null,"minMoves":3},{"id":47,"world":3,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":2,"rail":null,"minMoves":3},{"id":48,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":5,"rail":null,"minMoves":3},{"id":49,"world":3,"size":5,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":5,"rail":null,"minMoves":4},{"id":50,"world":3,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":10,"rail":null,"minMoves":5},{"id":51,"world":3,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":17,"rail":null,"minMoves":4},{"id":52,"world":3,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":22,"rail":null,"minMoves":4},{"id":53,"world":3,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":20,"rail":null,"minMoves":5},{"id":54,"world":3,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":19,"rail":null,"minMoves":5},{"id":55,"world":3,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":12,"rail":null,"minMoves":5},{"id":56,"world":3,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":9,"rail":null,"minMoves":7},{"id":57,"world":3,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":34,"rail":null,"minMoves":8},{"id":58,"world":3,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":25,"rail":null,"minMoves":6},{"id":59,"world":3,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":16,"rail":null,"minMoves":8},{"id":60,"world":3,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":34,"rail":null,"minMoves":7},{"id":61,"world":4,"size":5,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[9,4],"minMoves":4},{"id":62,"world":4,"size":5,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[4,9],"minMoves":4},{"id":63,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":4},{"id":64,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":4},{"id":65,"world":4,"size":5,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[24,19],"minMoves":6},{"id":66,"world":4,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":67,"world":4,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[29,23],"minMoves":6},{"id":68,"world":4,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[35,29],"minMoves":6},{"id":69,"world":4,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":70,"world":4,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[23,17],"minMoves":8},{"id":71,"world":4,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[17,11],"minMoves":6},{"id":72,"world":4,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":6},{"id":73,"world":4,"size":6,"heroRow":0,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[5,11],"minMoves":8},{"id":74,"world":4,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[11,5],"minMoves":8},{"id":75,"world":4,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[],"collectible":null,"rail":[29,23],"minMoves":8},{"id":76,"world":5,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6,"walls":[],"switchCells":[20,7],"keyCell":null},{"id":77,"world":5,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":5,"len":2,"dir":"v","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":4,"walls":[],"switchCells":[31,3],"keyCell":null},{"id":78,"world":5,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":17,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5,"walls":[],"switchCells":[19,6],"keyCell":null},{"id":79,"world":5,"size":6,"heroRow":4,"heroCol":2,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5,"walls":[],"switchCells":[0,2],"keyCell":null},{"id":80,"world":5,"size":6,"heroRow":4,"heroCol":2,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5,"walls":[],"switchCells":[4,11],"keyCell":null},{"id":81,"world":5,"size":6,"heroRow":0,"heroCol":2,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":5,"len":2,"dir":"v","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6,"walls":[],"switchCells":[11,30],"keyCell":null},{"id":82,"world":5,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":11,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6,"walls":[],"switchCells":[30,4],"keyCell":null},{"id":83,"world":5,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":8,"walls":[],"switchCells":[0,9],"keyCell":null},{"id":84,"world":5,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":5,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":11,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":7,"walls":[],"switchCells":[35,3],"keyCell":null},{"id":85,"world":5,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":35,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":7,"walls":[],"switchCells":[22,0],"keyCell":null},{"id":86,"world":5,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[],"switchCells":[0,2],"keyCell":null},{"id":87,"world":5,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":35,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[],"switchCells":[1,5],"keyCell":null},{"id":88,"world":5,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"}],"gateCell":17,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":8,"walls":[],"switchCells":[7,23],"keyCell":null},{"id":89,"world":5,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":10,"walls":[],"switchCells":[13,30],"keyCell":null},{"id":90,"world":5,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":13,"walls":[],"switchCells":[30,12],"keyCell":null},{"id":91,"world":6,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":26,"ice":[20,21],"collectible":null,"rail":null,"minMoves":4,"walls":[29],"switchCells":[],"keyCell":null},{"id":92,"world":6,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":35,"switchCell":10,"ice":[22,23],"collectible":null,"rail":null,"minMoves":4,"walls":[20],"switchCells":[],"keyCell":null},{"id":93,"world":6,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"v","kind":"bot"}],"gateCell":17,"switchCell":24,"ice":[24,25,26,27],"collectible":null,"rail":null,"minMoves":5,"walls":[3],"switchCells":[],"keyCell":null},{"id":94,"world":6,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"v","kind":"bot"}],"gateCell":23,"switchCell":11,"ice":[26,27,28,29],"collectible":null,"rail":null,"minMoves":7,"walls":[33],"switchCells":[],"keyCell":null},{"id":95,"world":6,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":17,"switchCell":34,"ice":[18,19,20,21],"collectible":null,"rail":null,"minMoves":5,"walls":[3],"switchCells":[],"keyCell":null},{"id":96,"world":6,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":23,"switchCell":11,"ice":[9,10,11],"collectible":null,"rail":null,"minMoves":6,"walls":[32,2],"switchCells":[],"keyCell":null},{"id":97,"world":6,"size":6,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":5,"len":3,"dir":"v","kind":"bot"}],"gateCell":5,"switchCell":27,"ice":[27,33],"collectible":null,"rail":null,"minMoves":7,"walls":[25,34],"switchCells":[],"keyCell":null},{"id":98,"world":6,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":5,"len":3,"dir":"v","kind":"bot"}],"gateCell":5,"switchCell":24,"ice":[6,7,8],"collectible":null,"rail":null,"minMoves":7,"walls":[9,34],"switchCells":[],"keyCell":null},{"id":99,"world":6,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"}],"gateCell":17,"switchCell":30,"ice":[20,26],"collectible":null,"rail":null,"minMoves":6,"walls":[7,19],"switchCells":[],"keyCell":null},{"id":100,"world":6,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":5,"switchCell":18,"ice":[21,27],"collectible":null,"rail":null,"minMoves":8,"walls":[26,22],"switchCells":[],"keyCell":null},{"id":101,"world":6,"size":6,"heroRow":2,"heroCol":2,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":17,"switchCell":8,"ice":[7,8,9],"collectible":null,"rail":null,"minMoves":7,"walls":[33,11],"switchCells":[],"keyCell":null},{"id":102,"world":6,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":11,"switchCell":35,"ice":[14,20],"collectible":null,"rail":null,"minMoves":10,"walls":[13,31],"switchCells":[],"keyCell":null},{"id":103,"world":6,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":35,"switchCell":26,"ice":[6,7],"collectible":null,"rail":null,"minMoves":8,"walls":[4,24],"switchCells":[],"keyCell":null},{"id":104,"world":6,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":23,"switchCell":4,"ice":[26,32],"collectible":null,"rail":null,"minMoves":10,"walls":[35,29],"switchCells":[],"keyCell":null},{"id":105,"world":6,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":5,"ice":[24,25,26,27],"collectible":null,"rail":null,"minMoves":7,"walls":[17,19],"switchCells":[],"keyCell":null},{"id":106,"world":7,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":35,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5,"walls":[8],"switchCells":[],"keyCell":17},{"id":107,"world":7,"size":6,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":5,"walls":[11],"switchCells":[],"keyCell":30},{"id":108,"world":7,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":7,"walls":[1],"switchCells":[],"keyCell":11},{"id":109,"world":7,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":6,"walls":[6],"switchCells":[],"keyCell":28},{"id":110,"world":7,"size":6,"heroRow":4,"heroCol":2,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":29,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":8,"walls":[11],"switchCells":[],"keyCell":3},{"id":111,"world":7,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":7,"walls":[7,29],"switchCells":[],"keyCell":6},{"id":112,"world":7,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":8,"walls":[8,28],"switchCells":[],"keyCell":30},{"id":113,"world":7,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":7,"walls":[0,13],"switchCells":[],"keyCell":35},{"id":114,"world":7,"size":6,"heroRow":5,"heroCol":2,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":35,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[12,17],"switchCells":[],"keyCell":1},{"id":115,"world":7,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":11,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[27,28],"switchCells":[],"keyCell":2},{"id":116,"world":7,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":17,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":10,"walls":[30,33],"switchCells":[],"keyCell":1},{"id":117,"world":7,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":10,"walls":[26,30],"switchCells":[],"keyCell":25},{"id":118,"world":7,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"}],"gateCell":17,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[30,20],"switchCells":[],"keyCell":1},{"id":119,"world":7,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[13,26],"switchCells":[],"keyCell":11},{"id":120,"world":7,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":1,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[],"collectible":null,"rail":null,"minMoves":9,"walls":[14,30],"switchCells":[],"keyCell":11},{"id":121,"world":8,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[25,31],"collectible":null,"rail":[11,5],"minMoves":6,"walls":[27],"switchCells":[],"keyCell":null},{"id":122,"world":8,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[12,13,14],"collectible":null,"rail":[23,17],"minMoves":6,"walls":[8],"switchCells":[],"keyCell":null},{"id":123,"world":8,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[16,17],"collectible":null,"rail":[29,23],"minMoves":6,"walls":[13],"switchCells":[],"keyCell":null},{"id":124,"world":8,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[1,7,13],"collectible":null,"rail":[35,29],"minMoves":6,"walls":[19],"switchCells":[],"keyCell":null},{"id":125,"world":8,"size":6,"heroRow":5,"heroCol":2,"pieces":[{"r":3,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":2,"len":3,"dir":"v","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[30,31],"collectible":null,"rail":[35,29],"minMoves":6,"walls":[8],"switchCells":[],"keyCell":null},{"id":126,"world":8,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[9,15],"collectible":null,"rail":[29,23],"minMoves":6,"walls":[35,31],"switchCells":[],"keyCell":null},{"id":127,"world":8,"size":6,"heroRow":3,"heroCol":2,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[12,13],"collectible":null,"rail":[23,17],"minMoves":8,"walls":[35,10],"switchCells":[],"keyCell":null},{"id":128,"world":8,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[1,2],"collectible":null,"rail":[23,17],"minMoves":6,"walls":[24,35],"switchCells":[],"keyCell":null},{"id":129,"world":8,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":5,"c":1,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[28,29],"collectible":null,"rail":[17,11],"minMoves":6,"walls":[30,35],"switchCells":[],"keyCell":null},{"id":130,"world":8,"size":6,"heroRow":1,"heroCol":1,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":5,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[21,22],"collectible":null,"rail":[11,5],"minMoves":8,"walls":[27,29],"switchCells":[],"keyCell":null},{"id":131,"world":8,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":5,"c":1,"len":3,"dir":"h","kind":"bot"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[20,26],"collectible":null,"rail":[5,11],"minMoves":8,"walls":[22,24],"switchCells":[],"keyCell":null},{"id":132,"world":8,"size":6,"heroRow":5,"heroCol":1,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[12,13,14],"collectible":null,"rail":[35,29],"minMoves":6,"walls":[24,26],"switchCells":[],"keyCell":null},{"id":133,"world":8,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[16,17],"collectible":null,"rail":[29,23],"minMoves":8,"walls":[31,34],"switchCells":[],"keyCell":null},{"id":134,"world":8,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":4,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":null,"switchCell":null,"ice":[1,7],"collectible":null,"rail":[17,11],"minMoves":8,"walls":[23,19],"switchCells":[],"keyCell":null},{"id":135,"world":8,"size":6,"heroRow":5,"heroCol":0,"pieces":[{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":5,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":1,"len":3,"dir":"h","kind":"bot"}],"gateCell":null,"switchCell":null,"ice":[13,14,15],"collectible":null,"rail":[35,29],"minMoves":10,"walls":[12,0],"switchCells":[],"keyCell":null},{"id":136,"world":9,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":2,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":3,"dir":"v","kind":"bot"}],"gateCell":17,"switchCell":null,"ice":[2,8,14],"collectible":null,"rail":null,"minMoves":6,"walls":[24,28],"switchCells":[31,5],"keyCell":null},{"id":137,"world":9,"size":6,"heroRow":0,"heroCol":0,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":2,"c":5,"len":2,"dir":"v","kind":"crate"}],"gateCell":5,"switchCell":null,"ice":[21,27,33],"collectible":null,"rail":null,"minMoves":7,"walls":[13,6],"switchCells":[33,28],"keyCell":null},{"id":138,"world":9,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":2,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[14,20],"collectible":null,"rail":null,"minMoves":6,"walls":[10,13],"switchCells":[12,14],"keyCell":null},{"id":139,"world":9,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"v","kind":"bot"}],"gateCell":23,"switchCell":null,"ice":[2,8,14],"collectible":null,"rail":null,"minMoves":6,"walls":[24,34],"switchCells":[33,4],"keyCell":null},{"id":140,"world":9,"size":6,"heroRow":0,"heroCol":1,"pieces":[{"r":0,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":5,"switchCell":null,"ice":[30,31,32],"collectible":null,"rail":null,"minMoves":6,"walls":[22,25],"switchCells":[32,17],"keyCell":null},{"id":141,"world":9,"size":6,"heroRow":4,"heroCol":2,"pieces":[{"r":3,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[25,31],"collectible":null,"rail":null,"minMoves":6,"walls":[10,21,34],"switchCells":[9,30],"keyCell":null},{"id":142,"world":9,"size":6,"heroRow":3,"heroCol":0,"pieces":[{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":5,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":2,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"}],"gateCell":23,"switchCell":null,"ice":[26,27,28,29],"collectible":null,"rail":null,"minMoves":8,"walls":[9,25,12],"switchCells":[3,17],"keyCell":null},{"id":143,"world":9,"size":6,"heroRow":3,"heroCol":1,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"h","kind":"crate"}],"gateCell":23,"switchCell":null,"ice":[9,15],"collectible":null,"rail":null,"minMoves":6,"walls":[10,13,3],"switchCells":[9,30],"keyCell":null},{"id":144,"world":9,"size":6,"heroRow":2,"heroCol":1,"pieces":[{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":0,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":17,"switchCell":null,"ice":[18,19],"collectible":null,"rail":null,"minMoves":6,"walls":[30,27,26],"switchCells":[19,24],"keyCell":null},{"id":145,"world":9,"size":6,"heroRow":1,"heroCol":0,"pieces":[{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":3,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":null,"ice":[19,20],"collectible":null,"rail":null,"minMoves":8,"walls":[12,17,0],"switchCells":[2,35],"keyCell":null},{"id":146,"world":9,"size":6,"heroRow":4,"heroCol":0,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":3,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":2,"c":0,"len":2,"dir":"v","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[26,32],"collectible":null,"rail":null,"minMoves":9,"walls":[11,9,10],"switchCells":[5,32],"keyCell":null},{"id":147,"world":9,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":1,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":3,"dir":"v","kind":"bot"},{"r":3,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":1,"c":2,"len":3,"dir":"v","kind":"bot"},{"r":1,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":5,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":17,"switchCell":null,"ice":[26,32],"collectible":null,"rail":null,"minMoves":9,"walls":[4,3,11],"switchCells":[30,1],"keyCell":null},{"id":148,"world":9,"size":6,"heroRow":1,"heroCol":2,"pieces":[{"r":1,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":0,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":0,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":11,"switchCell":null,"ice":[19,25],"collectible":null,"rail":null,"minMoves":11,"walls":[30,18,3],"switchCells":[19,2],"keyCell":null},{"id":149,"world":9,"size":6,"heroRow":4,"heroCol":1,"pieces":[{"r":4,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":3,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":0,"len":3,"dir":"v","kind":"bot"},{"r":2,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":4,"len":2,"dir":"h","kind":"crate"},{"r":1,"c":4,"len":2,"dir":"h","kind":"crate"}],"gateCell":29,"switchCell":null,"ice":[1,2,3],"collectible":null,"rail":null,"minMoves":9,"walls":[31,13,0],"switchCells":[32,1],"keyCell":null},{"id":150,"world":9,"size":6,"heroRow":2,"heroCol":0,"pieces":[{"r":2,"c":4,"len":2,"dir":"v","kind":"crate"},{"r":2,"c":3,"len":2,"dir":"v","kind":"crate"},{"r":0,"c":1,"len":2,"dir":"h","kind":"crate"},{"r":3,"c":2,"len":2,"dir":"v","kind":"crate"},{"r":4,"c":1,"len":2,"dir":"v","kind":"crate"},{"r":5,"c":3,"len":3,"dir":"h","kind":"bot"},{"r":4,"c":3,"len":3,"dir":"h","kind":"bot"}],"gateCell":17,"switchCell":null,"ice":[8,14],"collectible":null,"rail":null,"minMoves":9,"walls":[10,11,4],"switchCells":[9,32],"keyCell":null}];
     /* LEVELS_DATA_END */
     var WORLDS = [
       { id: 0, name: 'Labor', hero: 'Komet', heroTitle: 'Der schnelle Komet', color: '#ffcf24', mechanic: 'Schieben & Ausgang', mechanicText: 'Schiebe Kisten und Bots zur Seite und bring den Helden zum Ausgang.', icon: 'parens' },
       { id: 1, name: 'Hafen', hero: 'Welle', heroTitle: 'Die wilde Welle', color: '#5cc8ff', mechanic: 'Schalter & Tor', mechanicText: 'Bewege ein Teil über den Schalter, dann öffnet sich das Ausgangstor.', icon: 'switch' },
       { id: 2, name: 'Raumstation', hero: 'Kosmo', heroTitle: 'Der schwebende Kosmo', color: '#c5a3ff', mechanic: 'Rutschfelder', mechanicText: 'Bleibt ein Teil auf einem Rutschfeld stehen, rutscht es in derselben Richtung weiter, bis es kein Rutschfeld mehr berührt oder anstößt.', icon: 'ice' },
       { id: 3, name: 'Dschungel-Basis', hero: 'Ranke', heroTitle: 'Die clevere Ranke', color: '#7fdc8f', mechanic: 'Leuchtkäfer', mechanicText: 'Sammle den Leuchtkäfer ein – ein freiwilliges Extra für alle, die ihn finden.', icon: 'bug' },
-      { id: 4, name: 'Schurken-Zentrale', hero: 'Lumi', heroTitle: 'Die helle Lumi', color: '#ff9ab5', mechanic: 'Klick-Bot-Tor', mechanicText: 'Der Klick-Bot hüpft nach jedem Zug auf die andere Seite seiner Schiene – wenn dort Platz ist.', icon: 'bot' }
+      { id: 4, name: 'Schurken-Zentrale', hero: 'Lumi', heroTitle: 'Die helle Lumi', color: '#ff9ab5', mechanic: 'Klick-Bot-Tor', mechanicText: 'Der Klick-Bot hüpft nach jedem Zug auf die andere Seite seiner Schiene – wenn dort Platz ist.', icon: 'bot' },
+      { id: 5, name: 'Wüstenstadt', hero: 'Kiesel', heroTitle: 'Der mutige Kiesel', color: '#f4b86a', mechanic: 'Doppel-Schalter', mechanicText: 'Fahre über beide Schalter, dann öffnet sich das Ausgangstor. Erst wenn beide gedrückt sind, geht es hinaus.', icon: 'switch' },
+      { id: 6, name: 'Eishöhle', hero: 'Flocke', heroTitle: 'Die flinke Flocke', color: '#9fe7f5', mechanic: 'Rutschfelder & Schalter', mechanicText: 'Rutschfelder tragen ein Teil weiter, bis es frei ist oder anstößt – und ein Schalter öffnet das Ausgangstor. Wände blockieren den Weg.', icon: 'ice' },
+      { id: 7, name: 'Vulkaninsel', hero: 'Funke', heroTitle: 'Der heiße Funke', color: '#ff8a6b', mechanic: 'Schlüssel & Tor', mechanicText: 'Fahre mit einem Teil über den goldenen Schlüssel, dann öffnet sich das Ausgangstor. Wände blockieren den Weg.', icon: 'key' },
+      { id: 8, name: 'Spielzeugfabrik', hero: 'Pippa', heroTitle: 'Die pfiffige Pippa', color: '#c8e66a', mechanic: 'Klick-Bot & Rutschfelder', mechanicText: 'Der Klick-Bot hüpft nach jedem Zug auf die andere Seite seiner Schiene – und Rutschfelder tragen Teile weiter. Wände blockieren den Weg.', icon: 'bot' },
+      { id: 9, name: 'Wolkenfestung', hero: 'Wolke', heroTitle: 'Die sanfte Wolke', color: '#a8c7ff', mechanic: 'Finale: Doppel-Schalter & Rutschfelder', mechanicText: 'Beide Schalter öffnen das Tor; Rutschfelder bringen dich weiter. Wände blockieren den Weg.', icon: 'switch' }
     ];
     var HERO_COLORS = {
       name: 'Rot', sym: '★', bg: '#d91f32', ink: '#fff8ec'
@@ -766,7 +779,8 @@ button { font: inherit; color: inherit; }
       else if (world === 1) size = idx < 7 ? 5 : 6;
       else if (world === 2) size = idx < 7 ? 5 : 6;
       else if (world === 3) size = idx < 7 ? 5 : 6;
-      else size = idx < 5 ? 5 : 6;
+      else if (world === 4) size = idx < 5 ? 5 : 6;
+      else size = 6;
       return { world: world, size: size, index: idx };
     }
 
@@ -823,7 +837,8 @@ button { font: inherit; color: inherit; }
         pos: pos,
         gateOpen: false,
         collected: false,
-        gatePos: 0
+        gatePos: 0,
+        switches: 0
       };
     }
 
@@ -832,12 +847,13 @@ button { font: inherit; color: inherit; }
         pos: st.pos.slice(),
         gateOpen: !!st.gateOpen,
         collected: !!st.collected,
-        gatePos: st.gatePos ? 1 : 0
+        gatePos: st.gatePos ? 1 : 0,
+        switches: st.switches || 0
       };
     }
 
     function stateKey(level, st) {
-      return st.pos.join(',') + '|' + (st.gateOpen ? 1 : 0) + (st.collected ? 1 : 0) + '|' + (st.gatePos ? 1 : 0);
+      return st.pos.join(',') + '|' + (st.gateOpen ? 1 : 0) + (st.collected ? 1 : 0) + '|' + (st.gatePos ? 1 : 0) + '|' + (st.switches || 0);
     }
 
     function winPos(level) {
@@ -858,6 +874,9 @@ button { font: inherit; color: inherit; }
       var total = n * n;
       var occ = new Int16Array(total);
       occ.fill(-1);
+      if (level.walls && level.walls.length) {
+        for (var wi = 0; wi < level.walls.length; wi++) occ[level.walls[wi]] = -4;
+      }
       for (var i = 0; i < pieces.length; i++) {
         var meta = pieces[i];
         var p = st.pos[i];
@@ -963,10 +982,36 @@ button { font: inherit; color: inherit; }
       var meta = pieces[pieceId];
       var oldPos = st.pos[pieceId];
       var changed = { gate: false, collect: false };
-      if (level.switchCell !== null && level.switchCell !== undefined && !next.gateOpen) {
+      var switchPressed = false;
+      var keyCollected = false;
+      if (level.switchCells && level.switchCells.length) {
+        var mask = next.switches || 0;
+        for (var si = 0; si < level.switchCells.length; si++) {
+          var bit = 1 << si;
+          if (!(mask & bit) && sweptContains(level, meta, oldPos, finalPos, level.switchCells[si])) {
+            mask |= bit;
+            switchPressed = true;
+          }
+        }
+        next.switches = mask;
+        var fullMask = (1 << level.switchCells.length) - 1;
+        if (!next.gateOpen && mask === fullMask) {
+          next.gateOpen = true;
+          changed.gate = true;
+        }
+      } else if (level.switchCell !== null && level.switchCell !== undefined && !next.gateOpen) {
         if (sweptContains(level, meta, oldPos, finalPos, level.switchCell)) {
           next.gateOpen = true;
           changed.gate = true;
+          switchPressed = true;
+        }
+      }
+      if (level.keyCell !== null && level.keyCell !== undefined && !next.collected) {
+        if (sweptContains(level, meta, oldPos, finalPos, level.keyCell)) {
+          next.collected = true;
+          next.gateOpen = true;
+          changed.gate = true;
+          keyCollected = true;
         }
       }
       if (level.collectible !== null && level.collectible !== undefined && !next.collected) {
@@ -999,6 +1044,8 @@ button { font: inherit; color: inherit; }
         slid: !!slid,
         gateOpened: changed.gate,
         collectedNow: changed.collect,
+        switchPressed: switchPressed,
+        keyCollected: keyCollected,
         won: !!won
       };
     }
@@ -1141,6 +1188,13 @@ button { font: inherit; color: inherit; }
       if (!level || !st || !Array.isArray(st.pos)) return false;
       var pieces = pieceMeta(level);
       if (st.pos.length !== pieces.length) return false;
+      var walls = level.walls || [];
+      var wallSet = {};
+      for (var w = 0; w < walls.length; w++) {
+        if (!Number.isInteger(walls[w]) || walls[w] < 0 || walls[w] >= level.size * level.size) return false;
+        wallSet[walls[w]] = true;
+      }
+      if (st.switches !== undefined && (!Number.isInteger(st.switches) || st.switches < 0 || st.switches > 15)) return false;
       var occ = new Int16Array(level.size * level.size);
       occ.fill(-1);
       for (var i = 0; i < pieces.length; i++) {
@@ -1149,6 +1203,7 @@ button { font: inherit; color: inherit; }
         if (!inBounds(level, pieces[i], p)) return false;
         var cells = cellsOf(level, pieces[i], p);
         for (var k = 0; k < cells.length; k++) {
+          if (wallSet[cells[k]]) return false;
           if (occ[cells[k]] !== -1) return false;
           occ[cells[k]] = i;
         }
@@ -1172,7 +1227,7 @@ button { font: inherit; color: inherit; }
         unlocked: 1,
         levels: {},
         current: null,
-        introSeen: [false, false, false, false, false],
+        introSeen: [false, false, false, false, false, false, false, false, false, false],
         sound: true
       };
       if (!raw || typeof raw !== 'object') return out;
@@ -1201,6 +1256,9 @@ button { font: inherit; color: inherit; }
       if (Array.isArray(raw.introSeen)) {
         for (var w = 0; w < WORLD_COUNT; w++) out.introSeen[w] = !!raw.introSeen[w];
       }
+      if (out.unlocked <= 75 && out.levels['75'] && out.levels['75'].stars > 0) {
+        out.unlocked = Math.min(TOTAL_LEVELS, 76);
+      }
       out.sound = raw.sound !== false;
       if (raw.current && typeof raw.current === 'object') {
         var cur = raw.current;
@@ -1212,7 +1270,8 @@ button { font: inherit; color: inherit; }
             pos: Array.isArray(st.pos) ? st.pos.slice() : null,
             gateOpen: !!st.gateOpen,
             collected: !!st.collected,
-            gatePos: st.gatePos ? 1 : 0
+            gatePos: st.gatePos ? 1 : 0,
+            switches: Math.floor(Number(st.switches) || 0)
           } : null;
           var moves = Math.floor(Number(cur.moves) || 0);
           if (level && cleanState && moves >= 0 && validateState(level, cleanState)) {
@@ -1302,6 +1361,56 @@ button { font: inherit; color: inherit; }
           var r = [[4,5],[4,5],[4,6],[4,6],[5,6],[5,7],[5,7],[5,8],[6,8],[6,8],[6,9],[6,9],[7,10],[7,10],[7,11]];
           return r[idx] || [4,11];
         }
+      },
+      {
+        sizes: function (idx) { return 6; },
+        total: function (idx) { return idx < 5 ? 6 : (idx < 10 ? 7 : 8); },
+        len3: function (idx) { return idx >= 4 ? 0.28 : 0.1; },
+        walls: function (idx) { return 0; },
+        range: function (idx) {
+          var r = [[4,8],[4,8],[5,9],[5,9],[5,10],[6,10],[6,11],[6,11],[7,12],[7,12],[7,13],[8,13],[8,14],[8,14],[9,15]];
+          return r[idx] || [4,15];
+        }
+      },
+      {
+        sizes: function (idx) { return 6; },
+        total: function (idx) { return idx < 5 ? 6 : (idx < 10 ? 7 : 8); },
+        len3: function (idx) { return idx >= 4 ? 0.28 : 0.1; },
+        walls: function (idx) { return idx < 5 ? 1 : 2; },
+        range: function (idx) {
+          var r = [[4,9],[4,9],[5,10],[5,10],[5,11],[6,11],[6,12],[6,12],[7,13],[7,13],[7,14],[8,14],[8,15],[8,15],[9,16]];
+          return r[idx] || [4,16];
+        }
+      },
+      {
+        sizes: function (idx) { return 6; },
+        total: function (idx) { return idx < 5 ? 6 : (idx < 10 ? 7 : 8); },
+        len3: function (idx) { return idx >= 4 ? 0.3 : 0.12; },
+        walls: function (idx) { return idx < 5 ? 1 : 2; },
+        range: function (idx) {
+          var r = [[5,10],[5,10],[5,11],[6,11],[6,12],[6,12],[7,13],[7,13],[7,14],[8,14],[8,15],[8,15],[9,16],[9,16],[10,17]];
+          return r[idx] || [5,17];
+        }
+      },
+      {
+        sizes: function (idx) { return 6; },
+        total: function (idx) { return idx < 5 ? 6 : (idx < 10 ? 7 : 8); },
+        len3: function (idx) { return idx >= 4 ? 0.25 : 0.08; },
+        walls: function (idx) { return idx < 5 ? 1 : 2; },
+        range: function (idx) {
+          var r = [[5,10],[5,10],[5,11],[6,11],[6,12],[6,12],[7,13],[7,13],[7,14],[8,14],[8,15],[8,15],[9,16],[9,16],[10,17]];
+          return r[idx] || [5,17];
+        }
+      },
+      {
+        sizes: function (idx) { return 6; },
+        total: function (idx) { return idx < 5 ? 6 : (idx < 10 ? 7 : 8); },
+        len3: function (idx) { return idx >= 4 ? 0.3 : 0.12; },
+        walls: function (idx) { return idx < 5 ? 2 : 3; },
+        range: function (idx) {
+          var r = [[6,11],[6,11],[6,12],[7,12],[7,13],[7,13],[8,14],[8,14],[8,15],[9,15],[9,16],[9,16],[10,17],[10,17],[11,18]];
+          return r[idx] || [6,18];
+        }
       }
     ];
     var GEN_CACHE = {};
@@ -1354,7 +1463,7 @@ button { font: inherit; color: inherit; }
       var exitCell = heroRow * size + (size - 1);
       var rail = null;
       reserved[exitCell] = 1;
-      if (world === 4) {
+      if (world === 4 || world === 8) {
         var altRow = heroRow > 0 ? heroRow - 1 : heroRow + 1;
         var altCell = altRow * size + (size - 1);
         reserved[altCell] = 1;
@@ -1386,7 +1495,8 @@ button { font: inherit; color: inherit; }
       }
 
       // Pflicht: mindestens ein senkrechtes Teil sperrt die Heldenreihe rechts vom Helden.
-      var reqCount = totalPieces >= 5 && rng() < 0.36 ? 2 : 1;
+      var reqProb = world >= 5 ? 0.65 : 0.36;
+      var reqCount = totalPieces >= 5 && rng() < reqProb ? 2 : 1;
       if (reqCount > totalPieces - 1) reqCount = totalPieces - 1;
       for (var b = 0; b < reqCount; b++) {
         var cands = [];
@@ -1427,9 +1537,25 @@ button { font: inherit; color: inherit; }
         }
         if (!placed) return null;
       }
+      var walls = [];
+      var wallCount = conf.walls ? conf.walls(idx, rng) : 0;
+      if (wallCount > 0) {
+        var wcands = [];
+        for (var wr = 0; wr < size; wr++) {
+          if (wr === heroRow) continue;
+          for (var wc = 0; wc < size; wc++) {
+            if (fits(wr, wc, 1, 'h')) wcands.push(wr * size + wc);
+          }
+        }
+        wcands = shuffleCopy(wcands, rng);
+        for (var wi = 0; wi < wallCount && wi < wcands.length; wi++) {
+          walls.push(wcands[wi]);
+          occupied[wcands[wi]] = 1;
+        }
+      }
       return {
         world: world, size: size, idx: idx, heroRow: heroRow, heroCol: heroCol,
-        exitCell: exitCell, rail: rail, pieces: pieces,
+        exitCell: exitCell, rail: rail, pieces: pieces, walls: walls,
         occupied: occupied, reserved: reserved
       };
     }
@@ -1440,7 +1566,7 @@ button { font: inherit; color: inherit; }
         var p = base.pieces[i];
         pieces.push({ r: p.r, c: p.c, len: p.len, dir: p.dir, kind: p.kind });
       }
-      return {
+      var lv = {
         id: levelNum, world: base.world, size: base.size,
         heroRow: base.heroRow, heroCol: base.heroCol,
         pieces: pieces,
@@ -1451,6 +1577,12 @@ button { font: inherit; color: inherit; }
         rail: extras.rail ? extras.rail.slice() : null,
         minMoves: 0
       };
+      if (base.world >= 5) {
+        lv.walls = extras.walls ? extras.walls.slice() : [];
+        lv.switchCells = extras.switchCells ? extras.switchCells.slice() : [];
+        lv.keyCell = extras.keyCell !== undefined ? extras.keyCell : null;
+      }
+      return lv;
     }
 
     function freeCellsOf(base) {
@@ -1524,9 +1656,18 @@ button { font: inherit; color: inherit; }
       return out;
     }
 
+    function freeOutsideHero(base) {
+      var free = freeCellsOf(base);
+      var out = [];
+      for (var i = 0; i < free.length; i++) {
+        if (Math.floor(free[i] / base.size) !== base.heroRow) out.push(free[i]);
+      }
+      return out;
+    }
+
     function tryPlaceMechanic(levelNum, base, conf, rng, minMoves, maxMoves) {
       var world = base.world;
-      var solveOpts = { maxStates: world === 0 ? 90000 : 120000, maxDepth: maxMoves + 1 };
+      var solveOpts = { maxStates: world >= 5 ? 90000 : (world === 0 ? 90000 : 120000), maxDepth: maxMoves + 1 };
       var lv, res, i;
       if (world === 0) {
         lv = assembleLevel(levelNum, base, {});
@@ -1583,6 +1724,83 @@ button { font: inherit; color: inherit; }
         if (res && res.distance >= minMoves && res.distance <= maxMoves) return { lv: lv, res: res };
         return null;
       }
+      if (world === 5) {
+        var f5 = shuffleCopy(freeOutsideHero(base), rng);
+        var best5 = null;
+        for (i = 0; i < Math.min(8, Math.max(0, f5.length - 1)); i++) {
+          var a5 = f5[i], b5 = f5[(i + 1) % f5.length];
+          lv = assembleLevel(levelNum, base, { gateCell: base.exitCell, switchCells: [a5, b5], walls: base.walls });
+          res = solve(lv, null, solveOpts);
+          if (res && res.finalState.gateOpen && (res.finalState.switches || 0) === 3 && res.distance <= maxMoves) {
+            if (!best5 || res.distance > best5.res.distance) best5 = { lv: lv, res: res };
+            if (best5.res.distance >= minMoves + 2) break;
+          }
+        }
+        return best5;
+      }
+      if (world === 6) {
+        var patches6 = icePatchCandidates(base, rng, 4);
+        var free6 = shuffleCopy(freeOutsideHero(base), rng);
+        var best6 = null;
+        for (i = 0; i < patches6.length; i++) {
+          for (var s6 = 0; s6 < Math.min(free6.length, 2); s6++) {
+            lv = assembleLevel(levelNum, base, { gateCell: base.exitCell, switchCell: free6[(i * 2 + s6) % free6.length], ice: patches6[i], walls: base.walls });
+            res = solve(lv, null, solveOpts);
+            if (res && res.usedIce && res.distance <= maxMoves) {
+              if (!best6 || res.distance > best6.res.distance) best6 = { lv: lv, res: res };
+              if (best6.res.distance >= minMoves + 2) break;
+            }
+          }
+          if (best6 && best6.res.distance >= minMoves + 2) break;
+        }
+        return best6;
+      }
+      if (world === 7) {
+        var free7 = shuffleCopy(freeOutsideHero(base), rng);
+        var best7 = null;
+        for (i = 0; i < Math.min(free7.length, 6); i++) {
+          lv = assembleLevel(levelNum, base, { gateCell: base.exitCell, keyCell: free7[i], walls: base.walls });
+          res = solve(lv, null, solveOpts);
+          if (res && res.finalState.collected && res.finalState.gateOpen && res.distance <= maxMoves) {
+            if (!best7 || res.distance > best7.res.distance) best7 = { lv: lv, res: res };
+            if (best7.res.distance >= minMoves + 2) break;
+          }
+        }
+        return best7;
+      }
+      if (world === 8) {
+        var patches8 = icePatchCandidates(base, rng, 5);
+        var best8 = null;
+        for (i = 0; i < patches8.length; i++) {
+          lv = assembleLevel(levelNum, base, { rail: base.rail, ice: patches8[i], walls: base.walls });
+          res = solve(lv, null, solveOpts);
+          if (res && res.usedIce && res.finalState.gatePos === 1 && res.distance <= maxMoves) {
+            if (!best8 || res.distance > best8.res.distance) best8 = { lv: lv, res: res };
+            if (best8.res.distance >= minMoves + 2) break;
+          }
+        }
+        return best8;
+      }
+      if (world === 9) {
+        var patches9 = icePatchCandidates(base, rng, 3);
+        var free9 = shuffleCopy(freeOutsideHero(base), rng);
+        var best9 = null;
+        for (i = 0; i < patches9.length; i++) {
+          for (var p9 = 0; p9 < 2; p9++) {
+            var a9 = free9[(i * 2 + p9) % free9.length];
+            var b9 = free9[(i * 2 + p9 + 1) % free9.length];
+            if (a9 === undefined || b9 === undefined || a9 === b9) continue;
+            lv = assembleLevel(levelNum, base, { gateCell: base.exitCell, switchCells: [a9, b9], ice: patches9[i], walls: base.walls });
+            res = solve(lv, null, solveOpts);
+            if (res && res.usedIce && res.finalState.gateOpen && (res.finalState.switches || 0) === 3 && res.distance <= maxMoves) {
+              if (!best9 || res.distance > best9.res.distance) best9 = { lv: lv, res: res };
+              if (best9.res.distance >= minMoves + 2) break;
+            }
+          }
+          if (best9 && best9.res.distance >= minMoves + 2) break;
+        }
+        return best9;
+      }
       return null;
     }
 
@@ -1594,21 +1812,43 @@ button { font: inherit; color: inherit; }
       var conf = GEN_CONFIG[cfg.world];
       var range = conf.range(cfg.index);
       var minMoves = range[0], maxMoves = range[1];
-      var maxAttempts = cfg.world === 2 ? 2600 : 1600;
+      var maxAttempts = cfg.world >= 5 ? 140 : (cfg.world === 2 ? 2600 : 1600);
       var seen = {};
+      var seedVersion = cfg.world < 5 ? 1 : GENERATOR_VERSION;
+      var fallback = null;
+      var fallbackSeen = {};
       for (var attempt = 0; attempt < maxAttempts; attempt++) {
-        var seed = (Math.imul(lvNum, 0x9E3779B1) ^ Math.imul(attempt + 1, 0x85EBCA6B) ^ Math.imul(GENERATOR_VERSION, 0xC2B2AE35)) >>> 0;
+        var seed = (Math.imul(lvNum, 0x9E3779B1) ^ Math.imul(attempt + 1, 0x85EBCA6B) ^ Math.imul(seedVersion, 0xC2B2AE35)) >>> 0;
         var rng = mulberry32(seed);
         var base = buildBaseCandidate(lvNum, rng);
         if (!base) continue;
         var got = tryPlaceMechanic(lvNum, base, conf, rng, minMoves, maxMoves);
         if (!got) continue;
+        if (cfg.world >= 5) {
+          if (got.res.distance < minMoves) {
+            if (!fallback || got.res.distance > fallback.res.distance) {
+              var fkey = JSON.stringify(got.lv);
+              if (!fallbackSeen[fkey]) { fallbackSeen[fkey] = true; fallback = got; }
+            }
+            if (attempt >= 70 && fallback) {
+              fallback.lv.minMoves = fallback.res.distance;
+              GEN_CACHE[lvNum] = fallback.lv;
+              return fallback.lv;
+            }
+            continue;
+          }
+        }
         got.lv.minMoves = got.res.distance;
         var key = JSON.stringify(got.lv);
         if (seen[key]) continue;
         seen[key] = true;
         GEN_CACHE[lvNum] = got.lv;
         return got.lv;
+      }
+      if (cfg.world >= 5 && fallback) {
+        fallback.lv.minMoves = fallback.res.distance;
+        GEN_CACHE[lvNum] = fallback.lv;
+        return fallback.lv;
       }
       throw new Error('generateLevel: kein Level für ' + lvNum + ' gefunden');
     }
@@ -1786,6 +2026,12 @@ button { font: inherit; color: inherit; }
       case 'snow':
         inner = '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2M4.5 10.5 7.5 9l-.8-3M19.5 13.5 16.5 15l.8 3"/>';
         break;
+      case 'key':
+        inner = '<circle cx="8" cy="12" r="3.4"/><path d="M11.4 12H21M17 12v3.2M20 12v2.2"/>';
+        break;
+      case 'wall':
+        inner = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v6M15 4v6M6 10v5M12 10v5M18 10v5"/>';
+        break;
       case 'trophy':
         inner = '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"/><path d="M12 13v4M8 21h8M9 17h6v4H9z"/>';
         break;
@@ -1813,11 +2059,56 @@ button { font: inherit; color: inherit; }
     if (world === 1) return iconSvg('bolt');
     if (world === 2) return iconSvg('snow');
     if (world === 3) return fireflySvg('');
+    if (world === 5 || world === 9) return iconSvg('bolt');
+    if (world === 6) return iconSvg('snow');
+    if (world === 7) return iconSvg('key');
     return iconSvg('bot');
   }
 
   /* Originale, eigenständige Maskottchen – keine bestehenden Marken-Figuren. */
+  function heroSvgExtra(world) {
+    var ink = '#1b1626';
+    var looks = {
+      5: { bg: '#ffe2b8', skin: '#b9794a', suit: '#8a5a2b', accent: '#f4b86a' },
+      6: { bg: '#d8f6ff', skin: '#f3d3b8', suit: '#2a8fb5', accent: '#9fe7f5' },
+      7: { bg: '#ffd6c2', skin: '#c97c4e', suit: '#d9381e', accent: '#ff8a6b' },
+      8: { bg: '#eef8b8', skin: '#f1c7a0', suit: '#d85c94', accent: '#c8e66a' },
+      9: { bg: '#dce8ff', skin: '#e8c5a5', suit: '#4f7ed8', accent: '#a8c7ff' }
+    };
+    var l = looks[world];
+    var s = '<svg viewBox="0 0 64 64" aria-hidden="true">';
+    s += '<rect width="64" height="64" fill="' + l.bg + '"/>';
+    s += '<circle cx="32" cy="30" r="23" fill="' + l.bg + '" opacity=".7"/>';
+    s += '<path d="M8 64c2-11 11-17 24-17s22 6 24 17z" fill="' + l.suit + '" stroke="' + ink + '" stroke-width="2.8" stroke-linejoin="round"/>';
+    if (world === 5) {
+      s += '<path d="M17 28l2-10 5 6 4-9 5 8 5-7 4 10-3 6z" fill="#6b4a2e" stroke="' + ink + '" stroke-width="2.2" stroke-linejoin="round"/>';
+    } else if (world === 6) {
+      s += '<path d="M14 32c0-13 8-21 18-21s18 8 18 21c-4-5-8-7-12-7 0 5-2 8-6 10-4-2-6-5-6-10-4 0-8 2-12 7z" fill="#e8fbff" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round"/>';
+      s += '<path d="M32 7v8M27 11l5 4 5-4" fill="none" stroke="#2a8fb5" stroke-width="2" stroke-linecap="round"/>';
+    } else if (world === 7) {
+      s += '<path d="M17 30c-3-9 2-17 8-20 0 5 3 7 6 9 1-5 6-8 10-7-2 3-1 6 1 9 4-1 8 2 9 7-4-2-8 0-11 4-5-4-13-4-18 1-2 0-4-1-5-3z" fill="#ffb02e" stroke="' + ink + '" stroke-width="2.2" stroke-linejoin="round"/>';
+    } else if (world === 8) {
+      s += '<path d="M13 27c0-10 8-17 19-17s19 7 19 17c-5-3-11-4-19-4s-14 1-19 4z" fill="#ffcf24" stroke="' + ink + '" stroke-width="2.2" stroke-linejoin="round"/>';
+      s += '<circle cx="19" cy="36" r="5" fill="#c8e66a" stroke="' + ink + '" stroke-width="2"/><circle cx="45" cy="36" r="5" fill="#c8e66a" stroke="' + ink + '" stroke-width="2"/>';
+      s += '<circle cx="42" cy="20" r="4" fill="#fffdf7" stroke="' + ink + '" stroke-width="1.8"/>';
+    } else {
+      s += '<circle cx="19" cy="25" r="8" fill="#ffffff" stroke="' + ink + '" stroke-width="2.2"/><circle cx="32" cy="18" r="10" fill="#ffffff" stroke="' + ink + '" stroke-width="2.2"/><circle cx="45" cy="25" r="8" fill="#ffffff" stroke="' + ink + '" stroke-width="2.2"/>';
+    }
+    s += '<circle cx="32" cy="30" r="15" fill="' + l.skin + '" stroke="' + ink + '" stroke-width="2.8"/>';
+    s += '<circle cx="26" cy="30" r="2.2" fill="' + ink + '"/><circle cx="38" cy="30" r="2.2" fill="' + ink + '"/>';
+    s += '<path d="M27 36.5c3 2 6 2 9 0" fill="none" stroke="' + ink + '" stroke-width="2.3" stroke-linecap="round"/>';
+    if (world === 6) {
+      s += '<circle cx="21.5" cy="34.5" r="1" fill="#8ab8c8"/><circle cx="42.5" cy="34.5" r="1" fill="#8ab8c8"/>';
+    }
+    s += '<path d="M32 46l2.3 4.8 5.2.7-3.8 3.6 1 5.1-4.7-2.6-4.7 2.6 1-5.1-3.8-3.6 5.2-.7z" fill="' + l.accent + '" stroke="' + ink + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    if (world === 7) s += '<path d="M32 44c-4 5-5 8-5 10a5 5 0 0 0 10 0c0-2-1-5-5-10z" fill="#fff3a8" stroke="' + ink + '" stroke-width="1.6"/>';
+    if (world === 8) s += '<circle cx="32" cy="54" r="3.5" fill="#fffdf7" stroke="' + ink + '" stroke-width="1.8"/>';
+    s += '</svg>';
+    return s;
+  }
+
   function heroSvg(world) {
+    if (world >= 5) return heroSvgExtra(world);
     var ink = '#1b1626';
     var skins = ['#f2c49b', '#c98a5b', '#f3c9a5', '#9c6644', '#e8b58c'];
     var bgs = ['#ffe7a0', '#c8ecff', '#e5d4ff', '#ccf5d4', '#ffd9e4'];
@@ -2138,12 +2429,18 @@ button { font: inherit; color: inherit; }
       if (r === level.heroRow) cls.push('exit-row');
       if (level.gateCell === i) cls.push('gate-cell', 'gate-closed');
       if (level.switchCell === i) cls.push('switch');
+      if (level.switchCells && level.switchCells.indexOf(i) >= 0) cls.push('switch');
+      if (level.keyCell === i) cls.push('key');
+      if (level.walls && level.walls.indexOf(i) >= 0) cls.push('wall');
       if (level.ice && level.ice.indexOf(i) >= 0) cls.push('ice');
       if (level.collectible === i) cls.push('collectible');
       if (level.rail && (level.rail[0] === i || level.rail[1] === i)) cls.push('rail');
       var inner = '';
       if (level.gateCell === i) inner += '<span class="tile-icon" data-ico="lock">' + iconSvg('lock') + '</span>';
       if (level.switchCell === i) inner += '<span class="tile-icon" data-ico="bolt">' + iconSvg('bolt') + '</span>';
+      if (level.switchCells && level.switchCells.indexOf(i) >= 0) inner += '<span class="tile-icon" data-ico="bolt">' + iconSvg('bolt') + '</span>';
+      if (level.keyCell === i) inner += '<span class="tile-icon" data-ico="key">' + iconSvg('key') + '</span>';
+      if (level.walls && level.walls.indexOf(i) >= 0) inner += '<span class="tile-icon" data-ico="wall">' + iconSvg('wall') + '</span>';
       if (level.collectible === i) inner += '<span class="tile-icon">' + fireflySvg('') + '</span>';
       if (level.rail && (level.rail[0] === i || level.rail[1] === i)) inner += '<span class="tile-icon">' + iconSvg('rail') + '</span>';
       html += '<div class="' + cls.join(' ') + '" data-i="' + i + '" aria-hidden="true">' + inner + '</div>';
@@ -2255,6 +2552,23 @@ button { font: inherit; color: inherit; }
         }
       }
     }
+    if (level.switchCells && level.switchCells.length) {
+      for (var swi = 0; swi < level.switchCells.length; swi++) {
+        var sw2 = boardEl.querySelector('.cell[data-i="' + level.switchCells[swi] + '"]');
+        if (!sw2) continue;
+        var pressed = !!(state.switches && (state.switches & (1 << swi)));
+        sw2.classList.toggle('on', pressed);
+        var si2 = sw2.querySelector('.tile-icon');
+        if (si2) {
+          var wantS2 = pressed ? 'check' : 'bolt';
+          if (si2.dataset.ico !== wantS2) { si2.dataset.ico = wantS2; si2.innerHTML = iconSvg(wantS2); }
+        }
+      }
+    }
+    if (level.keyCell !== null && level.keyCell !== undefined) {
+      var kc = boardEl.querySelector('.cell[data-i="' + level.keyCell + '"]');
+      if (kc) kc.classList.toggle('collected', !!state.collected);
+    }
     if (level.collectible !== null && level.collectible !== undefined) {
       var co = boardEl.querySelector('.cell[data-i="' + level.collectible + '"]');
       if (co) co.classList.toggle('collected', !!state.collected);
@@ -2266,7 +2580,7 @@ button { font: inherit; color: inherit; }
       mgateEl.style.top = (mr / level.size * 100) + '%';
       mgateEl.dataset.pos = String(state.gatePos);
     }
-    var locked = (level.world === 1 && !state.gateOpen) || (level.world === 4 && state.gatePos === 0);
+    var locked = (level.gateCell !== null && level.gateCell !== undefined && !state.gateOpen) || (level.rail && state.gatePos === 0);
     exitGateEl.classList.toggle('locked', locked);
   }
 
@@ -2382,7 +2696,9 @@ button { font: inherit; color: inherit; }
     var meta = pieceMetaNow()[move.piece];
     var text = pieceNoun(meta) === 'Held' ? 'Held ' + CORE.WORLDS[game.level.world].hero : pieceNoun(meta);
     text += ' nach ' + dirWord(meta, move.dir) + '. ' + game.moves + (game.moves === 1 ? ' Zug.' : ' Züge.');
+    if (tr.keyCollected) text += ' Schlüssel eingesammelt!';
     if (tr.collectedNow) text += ' Leuchtkäfer eingesammelt!';
+    if (tr.switchPressed && !tr.gateOpened) text += ' Schalter gedrückt!';
     if (tr.gateOpened) text += ' Tor geöffnet!';
     if (tr.slid) text += ' Rutschfeld!';
     if (tr.gateMoved) text += ' Klick-Bot hüpft auf die andere Schiene.';
@@ -2413,9 +2729,15 @@ button { font: inherit; color: inherit; }
     updateControls();
     updateDpad();
     sfx('move');
-    if (tr.collectedNow) {
+    if (tr.keyCollected) {
+      showFeedback('SCHLÜSSEL!');
+      sfx('collect');
+    } else if (tr.collectedNow) {
       showFeedback('LEUCHTKÄFER!');
       sfx('collect');
+    } else if (tr.switchPressed && !tr.gateOpened) {
+      showFeedback('SCHALTER!');
+      sfx('gate');
     } else if (tr.gateOpened) {
       showFeedback('TOR OFFEN!');
       sfx('gate');
@@ -2541,7 +2863,7 @@ button { font: inherit; color: inherit; }
     var res = CORE.recordResult(store, lvNum, {
       stars: stars,
       moves: game.moves,
-      collectible: !!game.state.collected
+      collectible: !!(game.state.collected && level.collectible !== null && level.collectible !== undefined)
     });
     store.unlocked = res.unlocked;
     store.current = null;
@@ -2720,12 +3042,15 @@ button { font: inherit; color: inherit; }
       starSvg(stars >= 1) + starSvg(stars >= 2) + starSvg(stars >= 3) + '</div>';
     body += '<p class="win-stats">Level ' + lvNum + ' gelöst · ' + game.moves + (game.moves === 1 ? ' Zug' : ' Züge') + '</p>';
     var sub = '';
-    if (isFinal) sub = 'Du hast alle 5 Welten und 75 Level befreit!';
+    if (isFinal) sub = 'Du hast alle ' + CORE.WORLD_COUNT + ' Welten und ' + CORE.TOTAL_LEVELS + ' Level befreit!';
     else if (res.newBestMoves) sub = 'Neuer Bestwert!';
     else if (res.entry.bestMoves) sub = 'Bestwert: ' + res.entry.bestMoves + (res.entry.bestMoves === 1 ? ' Zug' : ' Züge');
     if (sub) body += '<p class="win-sub">' + sub + '</p>';
     if (level.collectible !== null && level.collectible !== undefined && game.state.collected) {
       body += '<div class="collect-note">' + fireflySvg('') + ' Leuchtkäfer gefunden!</div>';
+    }
+    if (level.keyCell !== null && level.keyCell !== undefined && game.state.collected) {
+      body += '<div class="collect-note">' + iconSvg('key') + ' Schlüssel gefunden!</div>';
     }
     body += '<div class="ov-bubble-row"><div class="ov-villain">' + villainSvg() + '</div><div class="bubble">' + quip + '</div></div>';
     var actions = [];
@@ -2774,7 +3099,7 @@ button { font: inherit; color: inherit; }
       html += '<div class="help-item"><span class="help-icon" aria-hidden="true">' + iconSvg(tips[i].icon) + '</span><div><strong>' + tips[i].title + '</strong><span>' + tips[i].text + '</span></div></div>';
     }
     html += '</div>';
-    html += '<p class="help-keys">Tastatur: Tab wählt ein Teil, Pfeiltasten schieben es, Enter wählt aus. Ton und Stimme schaltest du oben rechts aus. Jede Welt bringt eine neue Idee mit – der Schalter öffnet das Tor, Rutschfelder rutschen weiter, Leuchtkäfer sind freiwillig und der Klick-Bot hüpft nach jedem Zug.</p>';
+    html += '<p class="help-keys">Tastatur: Tab wählt ein Teil, Pfeiltasten schieben es, Enter wählt aus. Ton und Stimme schaltest du oben rechts aus. Jede Welt bringt eine neue Idee mit – Schalter und Doppel-Schalter öffnen das Tor, Rutschfelder rutschen weiter, der goldene Schlüssel öffnet das Tor, Leuchtkäfer sind freiwillig, der Klick-Bot hüpft nach jedem Zug und Wände blockieren den Weg.</p>';
     setOverlay({
       kicker: 'SPIELHILFE',
       title: 'SO GEHT\'S',

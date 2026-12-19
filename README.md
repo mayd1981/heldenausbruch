@@ -18,12 +18,18 @@ Service Worker auf `file://` nicht erlauben.
 
 ## Funktionen
 
-- **75 Level in 5 Welten** mit je 15 Leveln und einem eigenen Helden:
+- **150 Level in 10 Welten** mit je 15 Leveln und einem eigenen Helden:
   1. **Labor** (Level 1–15) – Komet · Schieben & Ausgang (5×5, 3–4 Teile)
   2. **Hafen** (Level 16–30) – Welle · **Schalter & Tor** (5×5, ab Level 23 6×6)
   3. **Raumstation** (Level 31–45) – Kosmo · **Rutschfelder** (5×5, ab Level 38 6×6)
   4. **Dschungel-Basis** (Level 46–60) – Ranke · **Leuchtkäfer** als freiwilliges Sammelziel (5×5, ab Level 53 6×6)
   5. **Schurken-Zentrale** (Level 61–75) – Lumi · **Klick-Bot-Tor** (5×5, ab Level 66 6×6)
+  6. **Wüstenstadt** (Level 76–90) – Kiesel · **Doppel-Schalter** (6×6, 5–7 Teile)
+  7. **Eishöhle** (Level 91–105) – Flocke · **Rutschfelder & Schalter** (6×6, 1–2 Wände)
+  8. **Vulkaninsel** (Level 106–120) – Funke · **Schlüssel & Tor** (6×6, 1–2 Wände)
+  9. **Spielzeugfabrik** (Level 121–135) – Pippa · **Klick-Bot & Rutschfelder** (6×6, 1–2 Wände)
+  10. **Wolkenfestung** (Level 136–150) – Wolke · **Finale: Doppel-Schalter & Rutschfelder** (6×6, 2–3 Wände)
+- **Schwierigkeit zieht an:** Die neuen Welten sind alle 6×6, haben mehr Teile, längere Optimalzüge, Pflichtblocker, kombinierte Mechaniken und statische **Wände** (nicht betretbar) – die alten 75 Level bleiben unverändert spielbar.
 - **Leicht verständliche Mechanik:** Teile bewegen sich nur waagerecht bzw. senkrecht.
   Der Held (roter Stern) muss rechts durch das Ausgangstor.
 - **Hilfen ohne Strafe:** großer **Tipp**-Button (zeigt den optimalen nächsten Zug),
@@ -78,6 +84,11 @@ und löscht den alten.
 | 3 · Raumstation | Rutschfelder | Bleibt ein Teil auf einem blauen Rutschfeld stehen, rutscht es in derselben Richtung weiter, bis es kein Rutschfeld mehr berührt oder anstößt. |
 | 4 · Dschungel-Basis | Leuchtkäfer | Der leuchtende Käfer ist ein freiwilliges Extra. Wird er von einem Teil überfahren, wird er für das Level gutgeschrieben – für den Sieg ist er nicht nötig. |
 | 5 · Schurken-Zentrale | Klick-Bot-Tor | Der Klick-Bot sitzt auf einer Zwei-Felder-Schiene am Ausgang und hüpft nach jedem Zug auf die andere Seite – wenn dort Platz ist. Ist das andere Feld besetzt, wartet er. |
+| 6 · Wüstenstadt | Doppel-Schalter | Erst wenn beide gelben Schalter überfahren wurden, öffnet sich das Ausgangstor dauerhaft. |
+| 7 · Eishöhle | Rutschfelder & Schalter | Rutschfelder ziehen Teile weiter; ein Schalter öffnet das Tor. Wände sind blockiert. |
+| 8 · Vulkaninsel | Schlüssel & Tor | Ein goldenes Schlüsselfeld wird beim Überfahren eingesammelt und öffnet das Ausgangstor. Wände blockieren. |
+| 9 · Spielzeugfabrik | Klick-Bot & Rutschfelder | Der Klick-Bot hüpft wie gewohnt; zusätzlich rutschen Teile über Rutschfelder. Wände blockieren. |
+| 10 · Wolkenfestung | Finale | Beide Schalter und Rutschfelder müssen zusammen gelöst werden; 2–3 Wände versperren den Weg. |
 
 ## Entwicklung
 
@@ -90,17 +101,19 @@ und löscht den alten.
   HTML-Datei.
 - **Kern (`CORE`)** im Skript: Regeln, BFS-Solver (auch für Tipps), Sternenlogik,
   Speicher-Sanitizing und ein deterministischer Level-Generator mit
-  `GENERATOR_VERSION = 1`. Die 75 ausgelieferten Level sind mit diesem Generator
-  erzeugt, per BFS auf Lösbarkeit/Optimalzüge geprüft und eingebettet; der
-  Generator liefert für jedes Level exakt dieselben Daten.
+  `GENERATOR_VERSION = 2` (Welten 1–5 behalten ihre v1-Seeds und damit exakt ihre
+  bisherigen Level; Welten 6–10 nutzen v2). Die 150 ausgelieferten Level sind mit
+  diesem Generator erzeugt, per BFS auf Lösbarkeit/Optimalzüge und tatsächlich
+  genutzte Mechaniken geprüft und eingebettet; der Generator liefert für jedes
+  Level exakt dieselben Daten.
 - **Tests (im Repo):**
   ```bash
   node --test tests/helden-core.test.js tests/helden-contrast.test.js tests/helden-pwa.test.js
   ```
-  Geprüft werden u. a. alle 75 Level samt Optimalzügen und Mechaniken, Generator-
+  Geprüft werden u. a. alle 150 Level samt Optimalzügen und Mechaniken, Generator-
   Determinismus, Handmechaniken, Speicherlogik, Kontraste (hell/dunkel), die
   Figuren-Palette sowie Manifest, Icons und Service-Worker-Konfiguration.
-- **Version:** 1.1.2 (Fußzeile liest die Version aus `version.js`). Bei jeder
+- **Version:** 1.2.0 (Fußzeile liest die Version aus `version.js`). Bei jeder
   Änderung an ausgelieferten Dateien `version.js` erhöhen (z. B. `1.1.1`), damit
   der Service Worker den neuen Cache `heldenausbruch-<Version>` anlegt und alte
   eigene Caches löscht (fremde Caches anderer Apps bleiben erhalten). Ein Reload nach dem Update holt die neue Fassung.
@@ -111,7 +124,7 @@ und löscht den alten.
 ## Rechtliches / Hinweis zur Gestaltung
 
 Der Comic-Look ist von klassischen Superhelden-Comics inspiriert, aber alle
-Figuren (Komet, Welle, Kosmo, Ranke, Lumi, Prof. Pfusch, Klick-Bots), Namen,
+Figuren (Komet, Welle, Kosmo, Ranke, Lumi, Kiesel, Flocke, Funke, Pippa, Wolke, Prof. Pfusch, Klick-Bots), Namen,
 Symbole und Illustrationen sind eigenständige Erfindungen für dieses Spiel.
 Es werden keine Marvel-Figuren, -Namen oder -Logos verwendet oder nachgeahmt.
 Vor einer Veröffentlichung sollten Namen und Gestaltung wie geplant rechtlich

@@ -120,7 +120,7 @@ for (const name of ['light', 'dark']) {
 
 test('Weltfarben tragen dunkle Schrift (>= 4.5:1)', () => {
   const { core } = loadApp();
-  assert.equal(new Set(core.WORLDS.map((w) => w.color)).size, 5);
+  assert.equal(new Set(core.WORLDS.map((w) => w.color)).size, 10);
   for (const w of core.WORLDS) {
     const r = contrast('#1b1626', w.color);
     assert.ok(r >= 4.5, `Welt ${w.name}: ${r.toFixed(2)} >= 4.5 (${w.color})`);

@@ -23,14 +23,19 @@ function baseLevel(overrides) {
   }, overrides || {});
 }
 
-test('Struktur: 5 Welten, 75 Level, Metadaten und Genre-Schema', () => {
+test('Struktur: 10 Welten, 150 Level, Metadaten und Mechanik-Schema', () => {
   const core = loadApp();
-  assert.equal(core.WORLD_COUNT, 5);
+  assert.equal(core.WORLD_COUNT, 10);
   assert.equal(core.LEVELS_PER_WORLD, 15);
-  assert.equal(core.TOTAL_LEVELS, 75);
-  assert.equal(core.WORLDS.length, 5);
-  assert.deepEqual(core.WORLDS.map((w) => w.name), ['Labor', 'Hafen', 'Raumstation', 'Dschungel-Basis', 'Schurken-Zentrale']);
-  assert.deepEqual(core.WORLDS.map((w) => w.hero), ['Komet', 'Welle', 'Kosmo', 'Ranke', 'Lumi']);
+  assert.equal(core.TOTAL_LEVELS, 150);
+  assert.equal(core.WORLDS.length, 10);
+  assert.deepEqual(core.WORLDS.map((w) => w.name), [
+    'Labor', 'Hafen', 'Raumstation', 'Dschungel-Basis', 'Schurken-Zentrale',
+    'Wüstenstadt', 'Eishöhle', 'Vulkaninsel', 'Spielzeugfabrik', 'Wolkenfestung',
+  ]);
+  assert.deepEqual(core.WORLDS.map((w) => w.hero), [
+    'Komet', 'Welle', 'Kosmo', 'Ranke', 'Lumi', 'Kiesel', 'Flocke', 'Funke', 'Pippa', 'Wolke',
+  ]);
   assert.ok(core.WORLDS[2].mechanicText.includes('kein Rutschfeld mehr berührt'), 'Rutschfeld-Regeltext vollständig');
   assert.equal(core.PIECE_PALETTE.length, 8);
 
@@ -41,9 +46,10 @@ test('Struktur: 5 Welten, 75 Level, Metadaten und Genre-Schema', () => {
     assert.equal(level.world, Math.floor((lv - 1) / 15));
     const idx = (lv - 1) % 15;
     const expectedSize = level.world === 0 ? 5
+      : level.world >= 5 ? 6
       : level.world === 4 ? (idx < 5 ? 5 : 6)
       : (idx < 7 ? 5 : 6);
-    assert.equal(level.size, expectedSize, `Level ${lv} GrÃ¶ÃŸe`);
+    assert.equal(level.size, expectedSize, `Level ${lv} Größe`);
     assert.ok(level.minMoves >= 2, `Level ${lv} minMoves >= 2`);
     assert.ok(level.heroCol + 2 <= level.size, `Level ${lv} Held passt`);
     assert.ok(!(level.heroCol >= level.size - 2), `Level ${lv} Held startet nicht am Ziel`);
@@ -57,39 +63,92 @@ test('Struktur: 5 Welten, 75 Level, Metadaten und Genre-Schema', () => {
       else { assert.ok(p.r + p.len <= level.size); assert.ok(p.c < level.size); }
     }
     const initial = core.initialState(level);
-    assert.equal(core.validateState(level, initial), true, `Level ${lv} Initialzustand gÃ¼ltig`);
+    assert.equal(core.validateState(level, initial), true, `Level ${lv} Initialzustand gültig`);
+    const exit = level.heroRow * level.size + (level.size - 1);
+    const walls = level.walls || [];
+    const switchCells = level.switchCells || [];
+    for (const w of walls) {
+      assert.ok(Number.isInteger(w) && w >= 0 && w < level.size * level.size, `Level ${lv} Wand gültig`);
+    }
+    assert.equal(new Set(walls).size, walls.length, `Level ${lv} Wände eindeutig`);
 
     if (level.world === 1) {
-      assert.equal(level.gateCell, level.heroRow * level.size + (level.size - 1), `Level ${lv} Tor am Ausgang`);
+      assert.equal(level.gateCell, exit, `Level ${lv} Tor am Ausgang`);
       assert.ok(Number.isInteger(level.switchCell) && level.switchCell !== level.gateCell);
-      assert.equal(level.switchCell !== null, true);
-    } else {
-      assert.equal(level.gateCell, null);
+      assert.equal(level.ice.length, 0); assert.equal(level.collectible, null); assert.equal(level.rail, null);
+    } else if (level.world === 5) {
+      assert.equal(level.gateCell, exit);
       assert.equal(level.switchCell, null);
-    }
-    if (level.world === 2) {
-      assert.ok(level.ice.length >= 2, `Level ${lv} Rutschfelder`);
+      assert.equal(switchCells.length, 2, `Level ${lv} Doppel-Schalter`);
+      assert.notEqual(switchCells[0], switchCells[1]);
+      for (const c of switchCells) {
+        assert.ok(Number.isInteger(c) && c !== exit && !walls.includes(c), `Level ${lv} Schalter frei`);
+      }
+      assert.equal(level.ice.length, 0); assert.equal(level.collectible, null); assert.equal(level.rail, null);
+      assert.equal(level.keyCell, null);
+    } else if (level.world === 6) {
+      assert.equal(level.gateCell, exit);
+      assert.ok(Number.isInteger(level.switchCell) && level.switchCell !== exit && !walls.includes(level.switchCell));
+      assert.equal(level.ice.length >= 2, true, `Level ${lv} Rutschfelder`);
       assert.equal(new Set(level.ice).size, level.ice.length);
-    } else {
-      assert.deepEqual(level.ice, []);
-    }
-    if (level.world === 3) {
-      assert.ok(Number.isInteger(level.collectible), `Level ${lv} LeuchtkÃ¤fer`);
-    } else {
-      assert.equal(level.collectible, null);
-    }
-    if (level.world === 4) {
+      assert.ok(walls.length >= 1 && walls.length <= 2, `Level ${lv} Wände`);
+      assert.equal(level.rail, null); assert.equal(level.collectible, null); assert.equal(level.keyCell, null);
+    } else if (level.world === 7) {
+      assert.equal(level.gateCell, exit);
+      assert.equal(level.switchCell, null);
+      assert.equal(switchCells.length, 0);
+      assert.ok(Number.isInteger(level.keyCell) && level.keyCell !== exit && !walls.includes(level.keyCell), `Level ${lv} Schlüssel`);
+      assert.equal(level.ice.length, 0); assert.equal(level.rail, null); assert.equal(level.collectible, null);
+      assert.ok(walls.length >= 1 && walls.length <= 2, `Level ${lv} Wände`);
+    } else if (level.world === 4) {
       assert.ok(Array.isArray(level.rail) && level.rail.length === 2, `Level ${lv} Schiene`);
-      assert.equal(level.rail[0], level.heroRow * level.size + (level.size - 1));
+      assert.equal(level.rail[0], exit);
       assert.ok([-1, 1].includes(Math.floor(level.rail[1] / level.size) - level.heroRow));
       assert.equal(level.rail[1] % level.size, level.size - 1);
-    } else {
+      assert.equal(level.gateCell, null); assert.equal(level.switchCell, null);
+      assert.equal(level.ice.length, 0); assert.equal(level.collectible, null);
+    } else if (level.world === 8) {
+      assert.ok(Array.isArray(level.rail) && level.rail.length === 2, `Level ${lv} Schiene`);
+      assert.equal(level.rail[0], exit);
+      assert.ok([-1, 1].includes(Math.floor(level.rail[1] / level.size) - level.heroRow));
+      assert.equal(level.rail[1] % level.size, level.size - 1);
+      assert.ok(level.ice.length >= 2, `Level ${lv} Rutschfelder`);
+      assert.equal(new Set(level.ice).size, level.ice.length);
+      assert.equal(level.gateCell, null); assert.equal(level.switchCell, null); assert.equal(level.collectible, null);
+      assert.ok(walls.length >= 1 && walls.length <= 2, `Level ${lv} Wände`);
+    } else if (level.world === 9) {
+      assert.equal(level.gateCell, exit);
+      assert.equal(level.switchCell, null);
+      assert.equal(switchCells.length, 2, `Level ${lv} Doppel-Schalter`);
+      assert.notEqual(switchCells[0], switchCells[1]);
+      for (const c of switchCells) {
+        assert.ok(Number.isInteger(c) && c !== exit && !walls.includes(c), `Level ${lv} Schalter frei`);
+      }
+      assert.ok(level.ice.length >= 2, `Level ${lv} Rutschfelder`);
+      assert.ok(walls.length >= 2 && walls.length <= 3, `Level ${lv} Wände`);
+      assert.equal(level.rail, null); assert.equal(level.collectible, null); assert.equal(level.keyCell, null);
+    } else if (level.world === 2) {
+      assert.equal(level.gateCell, null); assert.equal(level.switchCell, null);
+      assert.ok(level.ice.length >= 2, `Level ${lv} Rutschfelder`);
+      assert.equal(level.collectible, null); assert.equal(level.rail, null);
+    } else if (level.world === 3) {
+      assert.equal(level.gateCell, null); assert.equal(level.switchCell, null);
+      assert.equal(level.ice.length, 0);
+      assert.ok(Number.isInteger(level.collectible), `Level ${lv} Leuchtkäfer`);
       assert.equal(level.rail, null);
+    } else {
+      assert.equal(level.gateCell, null); assert.equal(level.switchCell, null);
+      assert.equal(level.ice.length, 0); assert.equal(level.collectible, null); assert.equal(level.rail, null);
+    }
+    if (level.world < 5) {
+      assert.equal(level.walls, undefined, 'Alte Welten behalten ihr Level-Schema');
+      assert.equal(level.switchCells, undefined);
+      assert.equal(level.keyCell, undefined);
     }
   }
 });
 
-test('Alle 75 Level sind lÃ¶sbar, minMoves stimmt, LÃ¶sungen sind gÃ¼ltig und Mechaniken greifen', () => {
+test('Alle 150 Level sind lösbar, minMoves stimmt, Lösungen sind gültig und Mechaniken greifen', () => {
   const core = loadApp();
   const unique = new Set();
   for (let lv = 1; lv <= core.TOTAL_LEVELS; lv++) {
@@ -101,29 +160,31 @@ test('Alle 75 Level sind lÃ¶sbar, minMoves stimmt, LÃ¶sungen sind gÃ¼ltig 
     assert.equal(res.distance, level.minMoves, `Level ${lv} minMoves`);
     assert.equal(res.solution.length, level.minMoves);
     let state = core.cloneState(start);
-    let slides = 0, gateOpened = false, collectedNow = false;
+    let slides = 0, gateOpened = false, collectedNow = false, keyCollected = false, switchHits = 0;
     for (const mv of res.solution) {
       const tr = core.applyMove(level, state, mv);
-      assert.ok(tr, `Level ${lv} Zug ${JSON.stringify(mv)} gÃ¼ltig`);
+      assert.ok(tr, `Level ${lv} Zug ${JSON.stringify(mv)} gültig`);
       assert.equal(tr.move.piece, mv.piece);
       state = tr.state;
-      assert.equal(core.validateState(level, state), true, `Level ${lv} Zustand nach Zug gÃ¼ltig`);
+      assert.equal(core.validateState(level, state), true, `Level ${lv} Zustand nach Zug gültig`);
       if (tr.slid) slides++;
       if (tr.gateOpened) gateOpened = true;
       if (tr.collectedNow) collectedNow = true;
+      if (tr.keyCollected) keyCollected = true;
+      if (tr.switchPressed) switchHits++;
     }
     assert.equal(core.isWon(level, state), true, `Level ${lv} gewonnen`);
     if (level.world === 1) {
-      assert.equal(state.gateOpen, true, `Level ${lv} Tor geÃ¶ffnet`);
-      assert.equal(gateOpened, true, `Level ${lv} Schalter ausgelÃ¶st`);
+      assert.equal(state.gateOpen, true, `Level ${lv} Tor geöffnet`);
+      assert.equal(gateOpened, true, `Level ${lv} Schalter ausgelöst`);
     }
     if (level.world === 2) {
-      assert.ok(slides >= 1, `Level ${lv} mindestens ein Rutschfeld-Effekt in der Optimal-LÃ¶sung`);
+      assert.ok(slides >= 1, `Level ${lv} mindestens ein Rutschfeld-Effekt in der Optimal-Lösung`);
     }
     if (level.world === 3) {
       const col = core.solve(level, start, { requireCollectible: true });
-      assert.ok(col, `Level ${lv} LeuchtkÃ¤fer einsammelbar`);
-      assert.ok(col.distance <= res.distance + 4, `Level ${lv} LeuchtkÃ¤fer schaffbar mit kleinem Umweg`);
+      assert.ok(col, `Level ${lv} Leuchtkäfer einsammelbar`);
+      assert.ok(col.distance <= res.distance + 4, `Level ${lv} Leuchtkäfer schaffbar mit kleinem Umweg`);
       let cs = core.cloneState(start);
       for (const mv of col.solution) cs = core.applyMove(level, cs, mv).state;
       assert.equal(cs.collected, true);
@@ -132,7 +193,31 @@ test('Alle 75 Level sind lÃ¶sbar, minMoves stimmt, LÃ¶sungen sind gÃ¼ltig 
     if (level.world === 4) {
       assert.equal(state.gatePos, 1, `Level ${lv} Klick-Bot am Ende auf der anderen Schiene`);
     }
-    const sig = JSON.stringify({ size: level.size, heroRow: level.heroRow, heroCol: level.heroCol, pieces: level.pieces, gateCell: level.gateCell, switchCell: level.switchCell, ice: level.ice, collectible: level.collectible, rail: level.rail });
+    if (level.world === 5) {
+      assert.equal(state.gateOpen, true, `Level ${lv} Tor geöffnet`);
+      assert.equal(state.switches, 3, `Level ${lv} beide Schalter gedrückt`);
+      assert.ok(switchHits >= 1, `Level ${lv} Schalter ausgelöst`);
+    }
+    if (level.world === 6) {
+      assert.equal(state.gateOpen, true, `Level ${lv} Tor geöffnet`);
+      assert.equal(gateOpened, true, `Level ${lv} Schalter ausgelöst`);
+      assert.ok(slides >= 1, `Level ${lv} Rutschfeld genutzt`);
+    }
+    if (level.world === 7) {
+      assert.equal(state.collected, true, `Level ${lv} Schlüssel eingesammelt`);
+      assert.equal(state.gateOpen, true, `Level ${lv} Tor geöffnet`);
+      assert.equal(keyCollected, true, `Level ${lv} Schlüssel-Schritt`);
+    }
+    if (level.world === 8) {
+      assert.equal(state.gatePos, 1, `Level ${lv} Klick-Bot am Ende auf der anderen Schiene`);
+      assert.ok(slides >= 1, `Level ${lv} Rutschfeld genutzt`);
+    }
+    if (level.world === 9) {
+      assert.equal(state.gateOpen, true, `Level ${lv} Tor geöffnet`);
+      assert.equal(state.switches, 3, `Level ${lv} beide Schalter gedrückt`);
+      assert.ok(slides >= 1, `Level ${lv} Rutschfeld genutzt`);
+    }
+    const sig = JSON.stringify({ size: level.size, heroRow: level.heroRow, heroCol: level.heroCol, pieces: level.pieces, gateCell: level.gateCell, switchCell: level.switchCell, ice: level.ice, collectible: level.collectible, rail: level.rail, walls: level.walls || [], switchCells: level.switchCells || [], keyCell: level.keyCell === undefined ? null : level.keyCell });
     assert.ok(!unique.has(sig), `Level ${lv} ist ohne Doppelung`);
     unique.add(sig);
   }
@@ -140,7 +225,7 @@ test('Alle 75 Level sind lÃ¶sbar, minMoves stimmt, LÃ¶sungen sind gÃ¼ltig 
 
 test('Generator ist deterministisch und erzeugt die eingebetteten Level', () => {
   const core = loadApp();
-  assert.equal(core.GENERATOR_VERSION, 1);
+  assert.equal(core.GENERATOR_VERSION, 2);
   for (let lv = 1; lv <= core.TOTAL_LEVELS; lv++) {
     const generated = core.generateLevel(lv);
     assert.deepEqual(generated, core.getLevel(lv), `Level ${lv} Generator == eingebettet`);
@@ -342,7 +427,7 @@ test('Speicher: Sanitizing, Bestwerte, Freischaltung und Gesamtsterne', () => {
   assert.equal(empty.unlocked, 1);
   assert.deepEqual(empty.levels, {});
   assert.equal(empty.current, null);
-  assert.deepEqual(empty.introSeen, [false, false, false, false, false]);
+  assert.deepEqual(empty.introSeen, [false, false, false, false, false, false, false, false, false, false]);
   assert.equal(empty.sound, true);
 
   const dirty = core.sanitizeStore({
@@ -357,7 +442,7 @@ test('Speicher: Sanitizing, Bestwerte, Freischaltung und Gesamtsterne', () => {
     introSeen: [true, 1, false],
     sound: false,
   });
-  assert.equal(dirty.unlocked, 75);
+  assert.equal(dirty.unlocked, 150);
   assert.equal(dirty.levels['1'].stars, 3);
   assert.equal(dirty.levels['1'].bestMoves, 3);
   assert.equal(dirty.levels['1'].collectible, true);
@@ -366,7 +451,7 @@ test('Speicher: Sanitizing, Bestwerte, Freischaltung und Gesamtsterne', () => {
   assert.equal(dirty.levels['999'], undefined);
   assert.equal(dirty.levels['foo'], undefined);
   assert.equal(dirty.current, null);
-  assert.deepEqual(dirty.introSeen, [true, true, false, false, false]);
+  assert.deepEqual(dirty.introSeen, [true, true, false, false, false, false, false, false, false, false]);
   assert.equal(dirty.sound, false);
 
   const store = core.sanitizeStore(null);
@@ -386,11 +471,22 @@ test('Speicher: Sanitizing, Bestwerte, Freischaltung und Gesamtsterne', () => {
   assert.equal(r.entry.stars, 3);
   assert.equal(r.entry.bestMoves, 6);
   assert.equal(core.totalStars(store), 3);
-  // Letztes Level schaltet nicht Ã¼ber 75 hinaus frei.
+  // Level 75 schaltet Level 76 frei; Level 150 bleibt Endstand.
   const store2 = core.sanitizeStore({ unlocked: 75, levels: {} });
   core.recordResult(store2, 75, { stars: 1, moves: 20, collectible: false });
-  assert.equal(store2.unlocked, 75);
+  assert.equal(store2.unlocked, 76);
   assert.equal(store2.current, null);
+  const store3 = core.sanitizeStore({ unlocked: 150, levels: {} });
+  core.recordResult(store3, 150, { stars: 1, moves: 20, collectible: false });
+  assert.equal(store3.unlocked, 150);
+  // Alte Spielstände mit gelöstem Level 75 bekommen Level 76 automatisch frei.
+  const migrated = core.sanitizeStore({ unlocked: 75, levels: { 75: { stars: 2, bestMoves: 12 } }, introSeen: [true, true, true, true, true] });
+  assert.equal(migrated.unlocked, 76);
+  assert.equal(migrated.introSeen.length, 10);
+  assert.equal(migrated.introSeen[4], true);
+  assert.equal(migrated.introSeen[5], false);
+  const notMigrated = core.sanitizeStore({ unlocked: 75, levels: { 74: { stars: 2, bestMoves: 12 } } });
+  assert.equal(notMigrated.unlocked, 75);
 
   // UngÃ¼ltiger current-Stand wird verworfen, gÃ¼ltiger Ã¼bernommen.
   const lv1 = core.getLevel(1);
@@ -445,6 +541,56 @@ test('UnlÃ¶sbare Stellung wird erkannt', () => {
     ],
   });
   assert.equal(core.solve(blocked), null, 'Held komplett eingemauert');
+});
+
+test('Doppel-Schalter: Tor öffnet erst nach beiden Schaltern', () => {
+  const core = loadApp();
+  const level = baseLevel({ world: 5, gateCell: 14, switchCells: [12, 13], walls: [] });
+  const start = core.initialState(level);
+  assert.equal(core.maxSteps(level, start, 0, 1), 2, 'geschlossenes Tor blockiert');
+  const m1 = core.applyMove(level, start, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m1 && !m1.won);
+  assert.equal(m1.switchPressed, true);
+  assert.equal(m1.state.switches, 1, 'nur erster Schalter gedrückt');
+  assert.equal(m1.state.gateOpen, false, 'Tor bleibt zu');
+  const m2 = core.applyMove(level, m1.state, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m2 && !m2.won);
+  assert.equal(m2.state.switches, 3);
+  assert.equal(m2.state.gateOpen, true, 'Tor öffnet nach zweitem Schalter');
+  assert.equal(m2.gateOpened, true);
+  const m3 = core.applyMove(level, m2.state, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m3 && m3.won);
+  assert.equal(core.solve(level).distance, 2);
+});
+
+test('Schlüssel & Tor: Schlüssel wird eingesammelt und öffnet das Tor', () => {
+  const core = loadApp();
+  const level = baseLevel({ world: 7, gateCell: 14, keyCell: 12, walls: [] });
+  const start = core.initialState(level);
+  assert.equal(start.collected, false);
+  assert.equal(start.gateOpen, false);
+  const m1 = core.applyMove(level, start, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m1 && !m1.won);
+  assert.equal(m1.keyCollected, true);
+  assert.equal(m1.gateOpened, true);
+  assert.equal(m1.state.collected, true);
+  assert.equal(m1.state.gateOpen, true);
+  const m2 = core.applyMove(level, m1.state, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m2 && !m2.won);
+  const m3 = core.applyMove(level, m2.state, { piece: 0, dir: 1, steps: 1 });
+  assert.ok(m3 && m3.won);
+  assert.equal(core.solve(level).distance, 2);
+});
+
+test('Wände blockieren Teile und dürfen nicht betreten werden', () => {
+  const core = loadApp();
+  const level = baseLevel({ world: 7, walls: [12], gateCell: 14, keyCell: 8 });
+  const start = core.initialState(level);
+  assert.equal(core.maxSteps(level, start, 0, 1), 0, 'Wand blockiert den Weg');
+  assert.equal(core.applyMove(level, start, { piece: 0, dir: 1, steps: 1 }), null);
+  const onWall = core.cloneState(start);
+  onWall.pos[0] = 12;
+  assert.equal(core.validateState(level, onWall), false, 'Teil auf Wand ungültig');
 });
 
 test('Single-File-Kern: keine externen Ressourcen, ein Inline-Script, Fonts eingebettet', () => {
